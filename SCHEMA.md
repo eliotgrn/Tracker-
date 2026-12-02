@@ -72,7 +72,7 @@ Un champ absent prend sa valeur vide ; mieux vaut écrire le document complet.
 
 | Champ | Type | Sens |
 |---|---|---|
-| `t` | `"dep"`, `"parents"`, `"vir"`, `"club"`, `"indiv"`, `"bonus"` | Dépense (sort du CCP) · argent des parents (va sur le CCP) · **virement vers le Livret A** (sort du CCP, entre sur le Livret A ; bonus) · paie du club (va sur le Livret A ; c'est le plan sûr) · **indiv** (séance individuelle, va sur le Livret A ; bonus) · bonus (comité, cadeaux… va sur le Livret A). |
+| `t` | `"vla"` (virement du Livret A vers le CCP), `"dep"`, `"parents"`, `"vir"`, `"club"`, `"indiv"`, `"bonus"` | Dépense (sort du CCP) · argent des parents (va sur le CCP) · **virement vers le Livret A** (sort du CCP, entre sur le Livret A ; bonus) · paie du club (va sur le Livret A ; c'est le plan sûr) · **indiv** (séance individuelle, va sur le Livret A ; bonus) · bonus (comité, cadeaux… va sur le Livret A). |
 | `m` | nombre (€, 2 décimales), **toujours positif** | Montant. |
 | `d` | `"AAAA-MM-JJ"` | Date du mouvement. |
 | `at` | ms (epoch) | Heure de saisie. **Doit être postérieure à `reglages/depart.at`**, sinon la saisie n'est pas comptée. |
