@@ -1258,6 +1258,16 @@ function render(){
   const prevW=Array(n).fill(0), prevDone=Array(n).fill(0), tags=Array.from({length:n},()=>[]);
   const own = entries.filter(e => !base.at || e.at > base.at);
   for(const e of own){ const i=weekOf(e.d); ({dep,parents:par,club,bonus:bon})[e.t][i]+=e.m; }
+  // Toutes les saisies (même avant le point de départ) : pour savoir ce qui est déjà arrivé ou déjà dépensé
+  const depAll=Array(n).fill(0), parAll=Array(n).fill(0), depBef=Array(n).fill(0), parBef=Array(n).fill(0);
+  for(const e of entries){ const i=weekOf(e.d); const bef=base.at && e.at<=base.at;
+    if(e.t==='dep'){ depAll[i]+=e.m; if(bef) depBef[i]+=e.m; }
+    if(e.t==='parents'){ parAll[i]+=e.m; if(bef) parBef[i]+=e.m; } }
+  // Paies du club : chaque paie saisie couvre la paie prévue la plus ancienne (peu importe le montant exact)
+  const payIdx=[]; for(let i=0;i<n;i++) if(W[i].pay>0) payIdx.push(i);
+  const clubs=entries.filter(e=>e.t==='club' && e.d>=W[0].w).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.at-b.at);
+  const payDone={}, payDoneBef={}; clubs.forEach((e,k)=>{ if(k<payIdx.length){ payDone[payIdx[k]]=true; if(base.at && e.at<=base.at) payDoneBef[payIdx[k]]=true; } });
+  const sW = weekOf(base.frm || W[0].w);
   // dépenses prévues : comptées dans les sorties de leur semaine, déduites toutes seules du CCP à leur date
   const futur = prevues.filter(p => p.d >= base.frm && p.d <= LAST);
   for(const p of futur){ const i=weekOf(p.d); prevW[i]+=p.m; if(p.d<=today) prevDone[i]+=p.m; const L=(p.l||'?').toUpperCase(); if(!tags[i].includes(L)) tags[i].push(L); }
@@ -1268,13 +1278,18 @@ function render(){
   $('ccp').textContent = fmt2(Math.round(ccp*100)/100);
 
   // plan de référence (même calcul que le tableau du lundi, dépenses prévues comprises)
-  const planEnd=[]; { let t=base.ccp+base.la; for(let i=0;i<n;i++){ t+=W[i].par+W[i].pay-W[i].budget-prevW[i]; planEnd.push(t); } }
+  const planEnd=[]; { let t=base.ccp+base.la; for(let i=0;i<n;i++){
+      if(i<sW){ planEnd.push(t); continue; }
+      const fresh = i===sW; // semaine du point de départ : on n'ajoute que ce qui restait à venir à ce moment-là
+      const pr = fresh ? Math.max(0, W[i].par-parBef[i]) : W[i].par;
+      const py = (fresh && payDoneBef[i]) ? 0 : W[i].pay;
+      const bu = fresh ? Math.max(0, W[i].budget-depBef[i]) : W[i].budget;
+      t+=pr+py-bu-prevW[i]; planEnd.push(t); } }
 
   const w = W[cw];
-  let plannedClub=0; for(let i=0;i<=cw;i++) plannedClub+=W[i].pay;
-  const pendClub = Math.max(0, plannedClub - sum(club));
-  const pendPar = Math.max(0, w.par - par[cw]);
-  const reste = w.budget - dep[cw];
+  let pendClub=0; for(const i of payIdx){ if(i>cw) break; if(i<sW || payDone[i]) continue; pendClub+=W[i].pay; }
+  const pendPar = Math.max(0, w.par - parAll[cw]);
+  const reste = w.budget - depAll[cw];
   const ccpEnd = ccp + pendPar - Math.max(0, reste) - (prevW[cw]-prevDone[cw]);
   const laEnd = la + pendClub;
   const ecart = (ccpEnd + laEnd) - planEnd[cw];
@@ -1291,7 +1306,7 @@ function render(){
   for(let i=0;i<n;i++){
     const x=W[i]; let cls='', inn, out, cc, ll;
     if(i<cw){ rc+=par[i]-dep[i]-prevDone[i]; rl+=club[i]+bon[i]; cc=rc; ll=rl; inn=par[i]+club[i]+bon[i]; out=dep[i]+prevDone[i]; cls='past'; }
-    else if(i===cw){ cc=ccpEnd; ll=laEnd; inn=par[i]+club[i]+bon[i]+pendPar+pendClub; out=Math.max(dep[i],x.budget)+prevW[i]; cls='now'; }
+    else if(i===cw){ cc=ccpEnd; ll=laEnd; inn=par[i]+club[i]+bon[i]+pendPar+pendClub; out=Math.max(depAll[i],x.budget)+prevW[i]; cls='now'; }
     else { c+=x.par-x.budget-prevW[i]; l+=x.pay; cc=c; ll=l; inn=x.par+x.pay; out=x.budget+prevW[i]; }
     rows.push([label(x),ll,cc,inn,out,tags[i].length?'('+tags[i].join(', ')+')':'',cls]);
   }
