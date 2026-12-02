@@ -411,9 +411,25 @@ pre.sum{white-space:pre-wrap;background:var(--surface);border:1px solid var(--li
   <a class="door p3" href="#finance">
     <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/></svg></span>
     <span><h2>Gestion financière</h2><p>Mon compteur, Livret A et CCP · plan 6 000 € au 1er juillet</p></span><span class="go">›</span></a>
+  <section class="synccard" id="compte">
+    <div class="sch"><span>Mon compte</span><span class="sb" id="csb" data-mode=""></span></div>
+    <div id="cOff">
+      <p id="cLead">Connecte-toi pour retrouver les mêmes données sur ton iPhone, ton iPad et dans Claude.</p>
+      <form id="cForm" autocomplete="on">
+        <input id="cEmail" type="email" inputmode="email" autocomplete="username" placeholder="E-mail" aria-label="E-mail">
+        <input id="cMdp" type="password" autocomplete="current-password" placeholder="Mot de passe (8 caractères minimum)" aria-label="Mot de passe">
+        <div class="two2" style="margin-top:8px"><button id="cIn" type="submit">Me connecter</button><button id="cNew" type="button" class="ghost">Créer mon compte</button></div>
+      </form>
+    </div>
+    <div id="cOn" hidden>
+      <p>Connecté : <b id="cMail"></b>. Tout se synchronise tout seul, ici et sur tes autres appareils.</p>
+      <div class="two2"><button id="cNow" type="button">Synchroniser</button><button id="cOut" type="button" class="ghost">Me déconnecter</button></div>
+    </div>
+    <div id="cmsg" class="smsg"></div>
+  </section>
   <section class="synccard">
-    <div class="sch"><span>Mes données</span></div>
-    <p>Tout s'enregistre sur ce téléphone à chaque modification. Appuie sur Sauvegarder de temps en temps (par exemple chaque dimanche) pour garder une copie dans Fichiers ou iCloud. Restaurer remet une copie, par exemple sur un nouveau téléphone.</p>
+    <div class="sch"><span>Copie de secours</span></div>
+    <p>Tout s'enregistre sur cet appareil à chaque modification. Sauvegarder garde en plus une copie dans Fichiers ou iCloud ; Restaurer la remet.</p>
     <div class="two2"><button id="exp" type="button">Sauvegarder</button><label class="btnl" for="imp">Restaurer<input id="imp" type="file" accept="application/json,.json" hidden></label></div>
     <div id="smsg" class="smsg"></div>
   </section>
@@ -1325,7 +1341,7 @@ $('f').addEventListener('submit',async e=>{ e.preventDefault();
   if(!choix) return;
   const m=Math.round(parseFloat($('montant').value.replace(/\s/g,'').replace(',','.'))*100)/100;
   if(!(m>0)){ say('Tape un montant, par exemple 12,50.'); $('montant').focus(); return; }
-  if(!db){ say('La sauvegarde n\'est pas disponible ici. Ouvre la page depuis Claude en étant connecté.'); return; }
+  if(!db){ say('La sauvegarde n\'est pas disponible ici.'); return; }
   const t=choix; $('valider').disabled=true;
   try{ const quoi=$('quoi').value.trim().slice(0,80); const doc={t,m,d:iso(new Date()),at:Date.now()}; if(quoi) doc.quoi=quoi;
     await db.collection('saisies').add(doc); fermer(); say(NOMS[t]+' de '+fmt2(m)+' enregistrée.');
@@ -1354,7 +1370,7 @@ render();
 (async()=>{
   const timer=setTimeout(()=>{ if(!start) $('sousTitre').textContent='Tes saisies ne répondent pas. Recharge la page.'; },10000);
   db = await window.claude?.use?.('db');
-  if(!db){ clearTimeout(timer); $('sousTitre').textContent='Lecture seule ici : ouvre la page depuis Claude, connecté, pour saisir.'; return; }
+  if(!db){ clearTimeout(timer); $('sousTitre').textContent='Lecture seule ici.'; return; }
   db.doc('reglages/depart').onSnapshot(s=>{ if(s.exists){ const v=s.data(); start={frm:v.frm,ccp:v.ccp,la:v.la,at:v.at}; } render(); },()=>{});
   db.collection('prevues').onSnapshot(s=>{ prevues=s.docs.map(d=>({id:d.id,...d.data()})).filter(p=>typeof p.m==='number'&&typeof p.d==='string'); render(); },()=>{});
   db.collection('saisies').onSnapshot(s=>{ clearTimeout(timer);
@@ -1386,6 +1402,27 @@ render();
     var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500);msg.textContent="Sauvegarde créée : "+n};
   document.getElementById("imp").onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();
     r.onload=function(){try{var o=JSON.parse(r.result);if(o.app!=="vie"||!o.data)throw 0;window.VIE_STORE.put(o.data);msg.textContent="Données restaurées (sauvegarde du "+(o.date||"").slice(0,10)+")."}catch(x){msg.textContent="Ce fichier n'est pas une sauvegarde de l'appli Vie."}e.target.value=""};r.readAsText(f)};
+})();
+</script>
+<script>
+(function(){
+  var S=window.VIE_SYNC;if(!S)return;var $=function(i){return document.getElementById(i)};
+  var ERR={identifiants:"E-mail ou mot de passe incorrect.",compte_existe:"Un compte existe déjà : connecte-toi avec son e-mail.",email:"Cet e-mail n'est pas valide.",mdp_court:"Le mot de passe doit faire au moins 8 caractères.",indispo:"La synchro n'est pas disponible sur cette adresse.",horsligne:"Pas de réseau pour l'instant."};
+  function dire(t){$("cmsg").textContent=t||""}
+  S.abonner(function(e){
+    $("cOff").hidden=!!e.connecte;$("cOn").hidden=!e.connecte;$("cMail").textContent=e.email||"";
+    var b=$("csb");b.dataset.mode=e.connecte?(e.mode||"busy"):"";b.textContent=e.connecte?(e.mode==="ok"?"Synchronisé":e.mode==="wait"?"En attente":"Synchro…"):(e.dispo===false?"Sur cet appareil":"Non connecté");
+    if(e.dispo===false&&!e.connecte){$("cLead").textContent="La synchro n'est pas disponible sur cette adresse : tes données restent sur cet appareil.";$("cForm").hidden=true}
+    else{$("cForm").hidden=false}
+    if(e.msg!=null)dire(e.msg)});
+  async function go(nouveau){var em=$("cEmail").value.trim(),m=$("cMdp").value;if(!em||!m)return dire("Tape ton e-mail et ton mot de passe.");
+    $("cIn").disabled=$("cNew").disabled=true;dire(nouveau?"Création du compte…":"Connexion…");
+    try{await (nouveau?S.inscription(em,m):S.connexion(em,m));$("cMdp").value=""}catch(x){dire(ERR[x&&x.code]||"Impossible pour l'instant. Réessaie.")}
+    $("cIn").disabled=$("cNew").disabled=false}
+  $("cForm").addEventListener("submit",function(e){e.preventDefault();go(false)});
+  $("cNew").onclick=function(){go(true)};
+  $("cNow").onclick=function(){dire("Synchronisation…");S.maintenant()};
+  var sure=false;$("cOut").onclick=function(){if(!sure){sure=true;$("cOut").textContent="Sûr ?";setTimeout(function(){sure=false;$("cOut").textContent="Me déconnecter"},3000);return}S.deconnexion()};
 })();
 </script>
 <script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
