@@ -294,14 +294,14 @@ pre.sum{white-space:pre-wrap;background:var(--surface);border:1px solid var(--li
 #app-fin .tile .v{font-family:var(--display);font-weight:700;font-size:1.6rem;font-variant-numeric:tabular-nums}
 #app-fin .week{background:var(--accent-soft);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
 #app-fin .week .big{font-family:var(--display);font-weight:700;font-size:1.35rem}
-#app-fin .pill{display:inline-block;border-radius:999px;padding:3px 10px;font-weight:600;font-size:.9rem;background:var(--surface)}
+#app-fin .pill{display:inline-block;border-radius:14px;padding:3px 10px;font-weight:600;font-size:.9rem;background:var(--surface);max-width:100%;white-space:normal}
 #app-fin .pill.good{color:var(--good)}
 #app-fin .pill.bad{color:var(--bad);background:var(--bad-soft)}
 #app-fin form{display:flex;flex-direction:column;gap:10px}
 #app-fin input#montant{font:600 1.6rem var(--display);padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);width:100%;box-sizing:border-box;font-variant-numeric:tabular-nums}
 #app-fin input#quoi{font:400 1rem var(--body);padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);width:100%;box-sizing:border-box}
 #app-fin input#quoi:focus,#app-fin input#montant:focus{outline:2px solid var(--accent);outline-offset:1px}
-#app-fin .btns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#app-fin .btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 #app-fin button{font:600 .95rem var(--body);border-radius:12px;padding:12px 6px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
 #app-fin button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #app-fin button.dep{background:var(--bad-soft);color:var(--bad);border-color:transparent}
@@ -312,7 +312,9 @@ pre.sum{white-space:pre-wrap;background:var(--surface);border:1px solid var(--li
 #app-fin .duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #app-fin button.ok{background:var(--accent);color:var(--surface);border-color:transparent}
 #app-fin button.on{outline:2px solid var(--accent);outline-offset:1px}
-#app-fin .lab{font-size:.75rem;color:var(--muted);display:grid;grid-template-columns:1fr 3fr;gap:8px;text-align:center}
+#app-fin .lab{font-size:.75rem;color:var(--muted);text-align:center}
+#app-fin .goal{font-weight:600}
+#app-fin .sure{font-weight:600}
 #app-fin .msg{min-height:1.3em;font-size:.88rem;color:var(--muted)}
 #app-fin .scroll{overflow-x:auto}
 #app-fin table{border-collapse:collapse;width:100%;font-size:.86rem;font-variant-numeric:tabular-nums}
@@ -410,7 +412,7 @@ pre.sum{white-space:pre-wrap;background:var(--surface);border:1px solid var(--li
     <span><h2>Lifestyle</h2><p>Hygiène de vie, sport, travail · saisie, calendrier, bilan</p></span><span class="go">›</span></a>
   <a class="door p3" href="#finance">
     <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/></svg></span>
-    <span><h2>Gestion financière</h2><p>Mon compteur, Livret A et CCP · plan 6 000 € au 1er juillet</p></span><span class="go">›</span></a>
+    <span><h2>Gestion financière</h2><p>Mon compteur, Livret A et CCP · objectif 5 000 € au 1er juillet</p></span><span class="go">›</span></a>
   <section class="synccard" id="compte">
     <div class="sch"><span>Mon compte</span><span class="sb" id="csb" data-mode=""></span></div>
     <div id="cOff">
@@ -602,7 +604,7 @@ pre.sum{white-space:pre-wrap;background:var(--surface);border:1px solid var(--li
 </div>
 
 <div id="app-fin" hidden>
-<nav class="homebar"><a href="#">‹ Accueil</a><a class="more" href="#plan">Mon plan 6 000 € ›</a></nav>
+<nav class="homebar"><a href="#">‹ Accueil</a><a class="more" href="#plan">Mon plan 5 000 € ›</a></nav>
 <main class="wrap">
   <header>
     <h1>Mon compteur</h1>
@@ -617,8 +619,9 @@ pre.sum{white-space:pre-wrap;background:var(--surface);border:1px solid var(--li
   <section class="week" aria-live="polite">
     <div class="muted" id="semLab">Cette semaine</div>
     <div class="big" id="reste">—</div>
-    <div><span class="pill" id="ecart">—</span></div>
+    <div class="muted" id="decal"></div>
     <div class="muted" id="prevSem"></div>
+    <div><span class="pill" id="ecart">—</span></div>
     <div class="muted" id="juillet"></div>
   </section>
 
@@ -627,11 +630,13 @@ pre.sum{white-space:pre-wrap;background:var(--surface);border:1px solid var(--li
     <form id="f" autocomplete="off">
       <div class="btns" id="choix">
         <button type="button" class="dep" data-t="dep">Dépense</button>
-        <button type="button" class="in" data-t="club">Club</button>
         <button type="button" class="in" data-t="parents">Parents</button>
+        <button type="button" class="in" data-t="vir">Vers Livret A</button>
+        <button type="button" class="in" data-t="club">Paie club</button>
+        <button type="button" class="in" data-t="indiv">Indiv</button>
         <button type="button" class="in" data-t="bonus">Bonus</button>
       </div>
-      <div class="lab" id="aide"><span>sort du CCP</span><span>rentrée : Club et Bonus → Livret A, Parents → CCP</span></div>
+      <div class="lab" id="aide">Dépense sort du CCP · Parents arrive sur le CCP · Vers Livret A passe du CCP au Livret A · Paie club, Indiv et Bonus vont sur le Livret A</div>
       <div class="saisie" id="saisie" hidden>
         <div class="stype" id="stype"></div>
         <input id="montant" inputmode="decimal" placeholder="Montant en €" aria-label="Montant en euros">
@@ -665,7 +670,7 @@ pre.sum{white-space:pre-wrap;background:var(--surface);border:1px solid var(--li
     <div class="scroll"><table id="tab"></table></div>
   </section>
 
-  <p class="foot">Règles : toute la paie du club et les bonus vont sur le Livret A, les 50 € des parents restent sur le CCP. Budget de la semaine = 28 € pour tes dépenses. Les dépenses prévues (Claude, Alma…) s'ajoutent aux sorties avec leur lettre et se déduisent toutes seules.</p>
+  <p class="foot">Règles : la paie du club (400 € par mois) va sur le Livret A, c'est le plan sûr. Les 50 € des parents arrivent sur le CCP pour vivre (28 € par semaine) ; ce qui reste en fin de semaine part sur le Livret A avec « Vers Livret A ». Indivs, comité et autres bonus vont sur le Livret A. Les dépenses prévues (Claude, Alma…) se déduisent toutes seules du CCP à leur date.</p>
 
   <details class="histbox">
     <summary id="histSum">Historique de mes saisies</summary>
@@ -678,93 +683,49 @@ pre.sum{white-space:pre-wrap;background:var(--surface);border:1px solid var(--li
 <nav class="homebar"><a href="#finance">‹ Mon compteur</a><a href="#">Accueil</a></nav>
 <main class="wrap">
   <header>
-    <p class="eyebrow">Plan d'épargne · recalé sur le réel le 29/11/2026</p>
-    <h1>6 000 € au 1er juillet 2027</h1>
-    <p class="sub">Livret A 950 € → ≈ 1 468 € dès la paie de novembre · CCP 170,41 € (dont 66 € pour Alma) · 12 h/semaine au club</p>
+    <p class="eyebrow">Plan d'épargne · recalé sur le réel le 2/12/2026</p>
+    <h1>5 000 € sur le Livret A au 1er juillet 2027</h1>
+    <p class="sub">Livret A 1 350 € · CCP 165,49 € · paie du club lissée : 400 € par mois, quoi qu'il arrive</p>
   </header>
 
-  <div class="rule">Toute ma paie du club va sur le Livret A.<br>Je vis avec les 50 € de mes parents.</div>
+  <div class="rule">Le plan ne compte que le sûr : la paie du club.<br>Tout le reste est du bonus.</div>
 
   <section>
     <h2>Mes règles</h2>
     <ol>
-      <li><b>Paie du club → 100 % sur le Livret A</b> (12 h × 15 € = 180 € par semaine travaillée).</li>
-      <li><b>Les 50 € des parents restent sur le CCP</b> pour la vie de tous les jours, Claude compris.</li>
-      <li><b>Les bonus vont sur le Livret A</b> : 400 € du comité, cours individuels, anniversaire, intérêts, parents en juin.</li>
-      <li><b>Mon CCP ne descend jamais sous 100 €.</b></li>
+      <li><b>Paie du club → 100 % sur le Livret A</b> : 400 € par mois, versés vers le 2 du mois suivant (mes heures de l'année ÷ 12).</li>
+      <li><b>Les 50 € des parents arrivent sur le CCP</b> chaque semaine : je vis avec environ 28 € par semaine.</li>
+      <li><b>Ce qui reste en fin de semaine part sur le Livret A</b> (environ 20 à 22 €) : je le saisis avec « Vers Livret A ».</li>
+      <li><b>Les bonus vont sur le Livret A</b> : 400 € du comité, indivs (15 € de l'heure), cadeaux.</li>
     </ol>
-  </section>
-
-  <section>
-    <h2>Mon budget</h2>
-    <ul>
-      <li>Environ <b>28 € par semaine</b>, vacances comprises (Claude et les 2 échéances Alma déjà comptés).</li>
-      <li>Ce que je ne dépense pas reste sur le CCP : c'est mon matelas pour les vacances et les 3 semaines de juin sans paie.</li>
-      <li><b>Bonus possible</b> : à chaque paie, si mon CCP dépasse 150 €, je vire le surplus sur le Livret A.</li>
-    </ul>
   </section>
 
   <section>
     <h2>Au 1er juillet</h2>
     <div class="scroll"><table>
-      <tr><th></th><th class="n">Sans bonus</th><th class="n">+ comité</th><th class="n">Tous bonus</th></tr>
-      <tr><td>Livret A</td><td class="n">5 430 €</td><td class="n">5 830 €</td><td class="n">6 630 €</td></tr>
-      <tr><td>CCP</td><td class="n">200 €</td><td class="n">200 €</td><td class="n">200 €</td></tr>
-      <tr class="goal"><td>Total</td><td class="n">5 630 €</td><td class="n">6 030 € ✓</td><td class="n">6 830 € ✓</td></tr>
+      <tr><th></th><th class="n">Livret A</th></tr>
+      <tr><td>Plan sûr (aujourd'hui + 6 paies du club)</td><td class="n">3 750 €</td></tr>
+      <tr><td>+ ce que je décale des parents (≈ 22 € × 31 semaines)</td><td class="n">≈ 4 400 €</td></tr>
+      <tr><td>+ comité</td><td class="n">≈ 4 800 €</td></tr>
+      <tr class="goal"><td>+ environ 14 h d'indiv</td><td class="n">5 000 € ✓</td></tr>
     </table></div>
-    <div class="note" style="margin-top:12px"><b>Pour 6 000 € :</b> les 400 € du comité suffisent, tout juste. Correction : la semaine du 30/11 compte dans la paie de décembre (+180 €). Les ≈ 200 € du CCP couvrent Claude en juillet-août.</div>
+    <div class="note" style="margin-top:12px"><b>Ensuite :</b> les paies de juin, juillet et août arrivent les 2/07, 2/08 et 2/09 : + 1 200 € sur le Livret A.</div>
   </section>
 
   <section>
-    <h2>Mon Livret A, fin de mois (sans bonus)</h2>
+    <h2>Mon Livret A, plan sûr (sans bonus)</h2>
     <div class="scroll"><table>
-      <tr><th>Mois</th><th class="n">Sem. payées</th><th class="n">Paie club</th><th class="n">Livret A</th></tr>
-      <tr><td>Nov. 2026</td><td class="n">34,5 h</td><td class="n">517,50 €</td><td class="n k">1 468 €</td></tr>
-      <tr><td>Déc.</td><td class="n">3</td><td class="n">540 €</td><td class="n k">2 008 €</td></tr>
-      <tr><td>Janv. 2027</td><td class="n">4</td><td class="n">720 €</td><td class="n k">2 728 €</td></tr>
-      <tr><td>Févr.</td><td class="n">2</td><td class="n">360 €</td><td class="n k">3 088 €</td></tr>
-      <tr><td>Mars</td><td class="n">5</td><td class="n">900 €</td><td class="n k">3 988 €</td></tr>
-      <tr><td>Avril</td><td class="n">2</td><td class="n">360 €</td><td class="n k">4 348 €</td></tr>
-      <tr><td>Mai</td><td class="n">5</td><td class="n">900 €</td><td class="n k">5 248 €</td></tr>
-      <tr class="goal"><td>Juin</td><td class="n">1</td><td class="n">180 €</td><td class="n">5 428 €</td></tr>
+      <tr><th>Paie du club reçue</th><th class="n">Montant</th><th class="n">Livret A</th></tr>
+      <tr><td>Novembre (reçue le 2/12)</td><td class="n">397,28 €</td><td class="n k">1 350 €</td></tr>
+      <tr><td>Décembre (≈ 2/01)</td><td class="n">400 €</td><td class="n k">1 750 €</td></tr>
+      <tr><td>Janvier (≈ 2/02)</td><td class="n">400 €</td><td class="n k">2 150 €</td></tr>
+      <tr><td>Février (≈ 2/03)</td><td class="n">400 €</td><td class="n k">2 550 €</td></tr>
+      <tr><td>Mars (≈ 2/04)</td><td class="n">400 €</td><td class="n k">2 950 €</td></tr>
+      <tr><td>Avril (≈ 2/05)</td><td class="n">400 €</td><td class="n k">3 350 €</td></tr>
+      <tr class="goal"><td>Mai (≈ 2/06)</td><td class="n">400 €</td><td class="n">3 750 €</td></tr>
+      <tr><td>Juin, juillet, août (2/07, 2/08, 2/09)</td><td class="n">1 200 €</td><td class="n">4 950 €</td></tr>
     </table></div>
-    <p class="small">Chaque bonus s'ajoute à ces montants. Recalé à chaque point hebdo. Vacances : Noël 19/12 → 4/01, hiver 13/02 → 1/03, printemps 10/04 → 26/04 ; 3 semaines de juin sans paie.</p>
-  </section>
-  <section>
-    <h2>Semaine par semaine</h2>
-    <div class="scroll"><table class="cal"><tr><th>Semaine</th><th class="n">Livret A</th><th class="n">CCP</th><th class="n">Rentrées</th><th class="n">Sorties</th><th class="tag"></th></tr>
-<tr><td>S49 · déc. (30/11 → 6/12)</td><td class="n k">1 468</td><td class="n k">171</td><td class="n">+568</td><td class="n">−50</td><td class="tag">(C)</td></tr>
-<tr><td>S50 · déc. (7/12 → 13/12)</td><td class="n k">1 468</td><td class="n k">193</td><td class="n">+50</td><td class="n">−28</td><td class="tag"></td></tr>
-<tr><td>S51 · déc. (14/12 → 20/12)</td><td class="n k">1 468</td><td class="n k">215</td><td class="n">+50</td><td class="n">−28</td><td class="tag"></td></tr>
-<tr><td>S52 · déc. (21/12 → 27/12)</td><td class="n k">1 468</td><td class="n k">187</td><td class="n">0</td><td class="n">−28</td><td class="tag"></td></tr>
-<tr><td>S53 · déc. (28/12 → 3/01)</td><td class="n k">2 008</td><td class="n k">104</td><td class="n">+540</td><td class="n">−83</td><td class="tag">(A, C)</td></tr>
-<tr class="m"><td>S1 · janv. (4/01 → 10/01)</td><td class="n k">2 008</td><td class="n k">126</td><td class="n">+50</td><td class="n">−28</td><td class="tag"></td></tr>
-<tr><td>S2 · janv. (11/01 → 17/01)</td><td class="n k">2 008</td><td class="n k">148</td><td class="n">+50</td><td class="n">−28</td><td class="tag"></td></tr>
-<tr><td>S3 · janv. (18/01 → 24/01)</td><td class="n k">2 008</td><td class="n k">170</td><td class="n">+50</td><td class="n">−28</td><td class="tag"></td></tr>
-<tr><td>S4 · janv. (25/01 → 31/01)</td><td class="n k">2 728</td><td class="n k">159</td><td class="n">+770</td><td class="n">−61</td><td class="tag">(A)</td></tr>
-<tr class="m"><td>S5 · févr. (1/02 → 7/02)</td><td class="n k">2 728</td><td class="n k">160</td><td class="n">+50</td><td class="n">−50</td><td class="tag">(C)</td></tr>
-<tr><td>S6 · févr. (8/02 → 14/02)</td><td class="n k">2 728</td><td class="n k">182</td><td class="n">+50</td><td class="n">−28</td><td class="tag"></td></tr>
-<tr><td>S7 · févr. (15/02 → 21/02)</td><td class="n k">2 728</td><td class="n k">154</td><td class="n">0</td><td class="n">−28</td><td class="tag"></td></tr>
-<tr><td>S8 · févr. (22/02 → 28/02)</td><td class="n k">3 088</td><td class="n k">126</td><td class="n">+360</td><td class="n">−28</td><td class="tag"></td></tr>
-<tr class="m"><td>S9 · mars (1/03 → 7/03)</td><td class="n k">3 088</td><td class="n k">126</td><td class="n">+50</td><td class="n">−50</td><td class="tag">(C)</td></tr>
-<tr><td>S10 · mars (8/03 → 14/03)</td><td class="n k">3 088</td><td class="n k">148</td><td class="n">+50</td><td class="n">−28</td><td class="tag"></td></tr>
-<tr><td>S11 · mars (15/03 → 21/03)</td><td class="n k">3 088</td><td class="n k">170</td><td class="n">+50</td><td class="n">−28</td><td class="tag"></td></tr>
-<tr><td>S12 · mars (22/03 → 28/03)</td><td class="n k">3 088</td><td class="n k">192</td><td class="n">+50</td><td class="n">−28</td><td class="tag"></td></tr>
-<tr><td>S13 · mars (29/03 → 4/04)</td><td class="n k">3 988</td><td class="n k">192</td><td class="n">+950</td><td class="n">−50</td><td class="tag">(C)</td></tr>
-<tr class="m"><td>S14 · avril (5/04 → 11/04)</td><td class="n k">3 988</td><td class="n k">214</td><td class="n">+50</td><td class="n">−28</td><td class="tag"></td></tr>
-<tr><td>S15 · avril (12/04 → 18/04)</td><td class="n k">3 988</td><td class="n k">186</td><td class="n">0</td><td class="n">−28</td><td class="tag"></td></tr>
-<tr><td>S16 · avril (19/04 → 25/04)</td><td class="n k">3 988</td><td class="n k">158</td><td class="n">0</td><td class="n">−28</td><td class="tag"></td></tr>
-<tr><td>S17 · avril (26/04 → 2/05)</td><td class="n k">4 348</td><td class="n k">159</td><td class="n">+410</td><td class="n">−50</td><td class="tag">(C)</td></tr>
-<tr class="m"><td>S18 · mai (3/05 → 9/05)</td><td class="n k">4 348</td><td class="n k">181</td><td class="n">+50</td><td class="n">−28</td><td class="tag"></td></tr>
-<tr><td>S19 · mai (10/05 → 16/05)</td><td class="n k">4 348</td><td class="n k">203</td><td class="n">+50</td><td class="n">−28</td><td class="tag"></td></tr>
-<tr><td>S20 · mai (17/05 → 23/05)</td><td class="n k">4 348</td><td class="n k">225</td><td class="n">+50</td><td class="n">−28</td><td class="tag"></td></tr>
-<tr><td>S21 · mai (24/05 → 30/05)</td><td class="n k">4 348</td><td class="n k">247</td><td class="n">+50</td><td class="n">−28</td><td class="tag"></td></tr>
-<tr><td>S22 · mai (31/05 → 6/06)</td><td class="n k">5 248</td><td class="n k">247</td><td class="n">+950</td><td class="n">−50</td><td class="tag">(C)</td></tr>
-<tr class="m"><td>S23 · juin (7/06 → 13/06)</td><td class="n k">5 248</td><td class="n k">269</td><td class="n">+50</td><td class="n">−28</td><td class="tag"></td></tr>
-<tr><td>S24 · juin (14/06 → 20/06)</td><td class="n k">5 248</td><td class="n k">241</td><td class="n">0</td><td class="n">−28</td><td class="tag"></td></tr>
-<tr><td>S25 · juin (21/06 → 27/06)</td><td class="n k">5 248</td><td class="n k">213</td><td class="n">0</td><td class="n">−28</td><td class="tag"></td></tr>
-<tr><td>S26 · juin (28/06 → 1/07)</td><td class="n k">5 428</td><td class="n k">201</td><td class="n">+180</td><td class="n">−12</td><td class="tag"></td></tr></table></div>
-  <p class="small"><a href="#finance" style="color:var(--accent);font-weight:600">Mon compteur →</a> je saisis mes dépenses et rentrées, le tableau se recale tout seul chaque lundi.</p>
+    <p class="small">Chaque bonus s'ajoute à ces montants. <a href="#finance" style="color:var(--accent);font-weight:600">Mon compteur →</a> je saisis mes dépenses, mes virements et mes bonus, tout se recalcule tout seul.</p>
   </section>
 </main>
 </div>
@@ -1235,7 +1196,7 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)flush()});
 <script>
 (function(){
 
-const PLAN = {"base":{"frm":"2026-11-30","ccp":170.41,"la":950},"weeks":[{"w":"2026-11-30","sun":"2026-12-06","par":50,"pay":397.28,"sorties":49.6,"extra":["C"],"budget":28,"cm":220.41,"cs":170.81,"lm":950,"ls":1467.5},{"w":"2026-12-07","sun":"2026-12-13","par":50,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":220.81,"cs":192.81,"lm":1467.5,"ls":1467.5},{"w":"2026-12-14","sun":"2026-12-20","par":50,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":242.81,"cs":214.81,"lm":1467.5,"ls":1467.5},{"w":"2026-12-21","sun":"2026-12-27","par":0,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":214.81,"cs":186.81,"lm":1467.5,"ls":1467.5},{"w":"2026-12-28","sun":"2027-01-03","par":0,"pay":400,"sorties":82.6,"extra":["A","C"],"budget":28,"cm":186.81,"cs":104.21000000000001,"lm":1467.5,"ls":2007.5},{"w":"2027-01-04","sun":"2027-01-10","par":50,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":154.21,"cs":126.21000000000001,"lm":2007.5,"ls":2007.5},{"w":"2027-01-11","sun":"2027-01-17","par":50,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":176.21,"cs":148.21,"lm":2007.5,"ls":2007.5},{"w":"2027-01-18","sun":"2027-01-24","par":50,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":198.21,"cs":170.21,"lm":2007.5,"ls":2007.5},{"w":"2027-01-25","sun":"2027-01-31","par":50,"pay":0,"sorties":61,"extra":["A"],"budget":28,"cm":220.21,"cs":159.21,"lm":2007.5,"ls":2727.5},{"w":"2027-02-01","sun":"2027-02-07","par":50,"pay":400,"sorties":49.6,"extra":["C"],"budget":28,"cm":209.21,"cs":159.61,"lm":2727.5,"ls":2727.5},{"w":"2027-02-08","sun":"2027-02-14","par":50,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":209.61,"cs":181.61,"lm":2727.5,"ls":2727.5},{"w":"2027-02-15","sun":"2027-02-21","par":0,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":181.61,"cs":153.61,"lm":2727.5,"ls":2727.5},{"w":"2027-02-22","sun":"2027-02-28","par":0,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":153.61,"cs":125.61000000000001,"lm":2727.5,"ls":3087.5},{"w":"2027-03-01","sun":"2027-03-07","par":50,"pay":400,"sorties":49.6,"extra":["C"],"budget":28,"cm":175.61,"cs":126.01000000000002,"lm":3087.5,"ls":3087.5},{"w":"2027-03-08","sun":"2027-03-14","par":50,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":176.01000000000002,"cs":148.01000000000002,"lm":3087.5,"ls":3087.5},{"w":"2027-03-15","sun":"2027-03-21","par":50,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":198.01000000000002,"cs":170.01000000000002,"lm":3087.5,"ls":3087.5},{"w":"2027-03-22","sun":"2027-03-28","par":50,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":220.01000000000002,"cs":192.01000000000002,"lm":3087.5,"ls":3087.5},{"w":"2027-03-29","sun":"2027-04-04","par":50,"pay":400,"sorties":49.6,"extra":["C"],"budget":28,"cm":242.01000000000002,"cs":192.41000000000003,"lm":3087.5,"ls":3987.5},{"w":"2027-04-05","sun":"2027-04-11","par":50,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":242.41000000000003,"cs":214.41000000000003,"lm":3987.5,"ls":3987.5},{"w":"2027-04-12","sun":"2027-04-18","par":0,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":214.41000000000003,"cs":186.41000000000003,"lm":3987.5,"ls":3987.5},{"w":"2027-04-19","sun":"2027-04-25","par":0,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":186.41000000000003,"cs":158.41000000000003,"lm":3987.5,"ls":3987.5},{"w":"2027-04-26","sun":"2027-05-02","par":50,"pay":400,"sorties":49.6,"extra":["C"],"budget":28,"cm":208.41000000000003,"cs":158.81000000000003,"lm":3987.5,"ls":4347.5},{"w":"2027-05-03","sun":"2027-05-09","par":50,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":208.81000000000003,"cs":180.81000000000003,"lm":4347.5,"ls":4347.5},{"w":"2027-05-10","sun":"2027-05-16","par":50,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":230.81000000000003,"cs":202.81000000000003,"lm":4347.5,"ls":4347.5},{"w":"2027-05-17","sun":"2027-05-23","par":50,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":252.81000000000003,"cs":224.81000000000003,"lm":4347.5,"ls":4347.5},{"w":"2027-05-24","sun":"2027-05-30","par":50,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":274.81000000000006,"cs":246.81000000000006,"lm":4347.5,"ls":4347.5},{"w":"2027-05-31","sun":"2027-06-06","par":50,"pay":400,"sorties":49.6,"extra":["C"],"budget":28,"cm":296.81000000000006,"cs":247.21000000000006,"lm":4347.5,"ls":5247.5},{"w":"2027-06-07","sun":"2027-06-13","par":50,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":297.21000000000004,"cs":269.21000000000004,"lm":5247.5,"ls":5247.5},{"w":"2027-06-14","sun":"2027-06-20","par":0,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":269.21000000000004,"cs":241.21000000000004,"lm":5247.5,"ls":5247.5},{"w":"2027-06-21","sun":"2027-06-27","par":0,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":241.21000000000004,"cs":213.21000000000004,"lm":5247.5,"ls":5247.5},{"w":"2027-06-28","sun":"2027-07-01","par":0,"pay":0,"sorties":12,"extra":[],"budget":12,"cm":213.21000000000004,"cs":201.21000000000004,"lm":5247.5,"ls":5427.5}]};
+const PLAN = {"base":{"frm":"2026-11-30","ccp":170.41,"la":950},"weeks":[{"w":"2026-11-30","sun":"2026-12-06","par":50,"pay":397.28,"sorties":49.6,"extra":["C"],"budget":28,"cm":220.41,"cs":170.81,"lm":950,"ls":1467.5},{"w":"2026-12-07","sun":"2026-12-13","par":50,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":220.81,"cs":192.81,"lm":1467.5,"ls":1467.5},{"w":"2026-12-14","sun":"2026-12-20","par":50,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":242.81,"cs":214.81,"lm":1467.5,"ls":1467.5},{"w":"2026-12-21","sun":"2026-12-27","par":50,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":214.81,"cs":186.81,"lm":1467.5,"ls":1467.5},{"w":"2026-12-28","sun":"2027-01-03","par":50,"pay":400,"sorties":82.6,"extra":["A","C"],"budget":28,"cm":186.81,"cs":104.21000000000001,"lm":1467.5,"ls":2007.5},{"w":"2027-01-04","sun":"2027-01-10","par":50,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":154.21,"cs":126.21000000000001,"lm":2007.5,"ls":2007.5},{"w":"2027-01-11","sun":"2027-01-17","par":50,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":176.21,"cs":148.21,"lm":2007.5,"ls":2007.5},{"w":"2027-01-18","sun":"2027-01-24","par":50,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":198.21,"cs":170.21,"lm":2007.5,"ls":2007.5},{"w":"2027-01-25","sun":"2027-01-31","par":50,"pay":0,"sorties":61,"extra":["A"],"budget":28,"cm":220.21,"cs":159.21,"lm":2007.5,"ls":2727.5},{"w":"2027-02-01","sun":"2027-02-07","par":50,"pay":400,"sorties":49.6,"extra":["C"],"budget":28,"cm":209.21,"cs":159.61,"lm":2727.5,"ls":2727.5},{"w":"2027-02-08","sun":"2027-02-14","par":50,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":209.61,"cs":181.61,"lm":2727.5,"ls":2727.5},{"w":"2027-02-15","sun":"2027-02-21","par":50,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":181.61,"cs":153.61,"lm":2727.5,"ls":2727.5},{"w":"2027-02-22","sun":"2027-02-28","par":50,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":153.61,"cs":125.61000000000001,"lm":2727.5,"ls":3087.5},{"w":"2027-03-01","sun":"2027-03-07","par":50,"pay":400,"sorties":49.6,"extra":["C"],"budget":28,"cm":175.61,"cs":126.01000000000002,"lm":3087.5,"ls":3087.5},{"w":"2027-03-08","sun":"2027-03-14","par":50,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":176.01000000000002,"cs":148.01000000000002,"lm":3087.5,"ls":3087.5},{"w":"2027-03-15","sun":"2027-03-21","par":50,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":198.01000000000002,"cs":170.01000000000002,"lm":3087.5,"ls":3087.5},{"w":"2027-03-22","sun":"2027-03-28","par":50,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":220.01000000000002,"cs":192.01000000000002,"lm":3087.5,"ls":3087.5},{"w":"2027-03-29","sun":"2027-04-04","par":50,"pay":400,"sorties":49.6,"extra":["C"],"budget":28,"cm":242.01000000000002,"cs":192.41000000000003,"lm":3087.5,"ls":3987.5},{"w":"2027-04-05","sun":"2027-04-11","par":50,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":242.41000000000003,"cs":214.41000000000003,"lm":3987.5,"ls":3987.5},{"w":"2027-04-12","sun":"2027-04-18","par":50,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":214.41000000000003,"cs":186.41000000000003,"lm":3987.5,"ls":3987.5},{"w":"2027-04-19","sun":"2027-04-25","par":50,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":186.41000000000003,"cs":158.41000000000003,"lm":3987.5,"ls":3987.5},{"w":"2027-04-26","sun":"2027-05-02","par":50,"pay":400,"sorties":49.6,"extra":["C"],"budget":28,"cm":208.41000000000003,"cs":158.81000000000003,"lm":3987.5,"ls":4347.5},{"w":"2027-05-03","sun":"2027-05-09","par":50,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":208.81000000000003,"cs":180.81000000000003,"lm":4347.5,"ls":4347.5},{"w":"2027-05-10","sun":"2027-05-16","par":50,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":230.81000000000003,"cs":202.81000000000003,"lm":4347.5,"ls":4347.5},{"w":"2027-05-17","sun":"2027-05-23","par":50,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":252.81000000000003,"cs":224.81000000000003,"lm":4347.5,"ls":4347.5},{"w":"2027-05-24","sun":"2027-05-30","par":50,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":274.81000000000006,"cs":246.81000000000006,"lm":4347.5,"ls":4347.5},{"w":"2027-05-31","sun":"2027-06-06","par":50,"pay":400,"sorties":49.6,"extra":["C"],"budget":28,"cm":296.81000000000006,"cs":247.21000000000006,"lm":4347.5,"ls":5247.5},{"w":"2027-06-07","sun":"2027-06-13","par":50,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":297.21000000000004,"cs":269.21000000000004,"lm":5247.5,"ls":5247.5},{"w":"2027-06-14","sun":"2027-06-20","par":50,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":269.21000000000004,"cs":241.21000000000004,"lm":5247.5,"ls":5247.5},{"w":"2027-06-21","sun":"2027-06-27","par":50,"pay":0,"sorties":28,"extra":[],"budget":28,"cm":241.21000000000004,"cs":213.21000000000004,"lm":5247.5,"ls":5247.5},{"w":"2027-06-28","sun":"2027-07-01","par":50,"pay":0,"sorties":12,"extra":[],"budget":12,"cm":213.21000000000004,"cs":201.21000000000004,"lm":5247.5,"ls":5427.5}]};
 const W = PLAN.weeks;
 const fmt = n => (Math.round(n)).toLocaleString('fr-FR') + ' €';
 const fmt2 = n => n.toLocaleString('fr-FR',{minimumFractionDigits:(Math.round(n*100)%100)?2:0,maximumFractionDigits:2}) + ' €';
@@ -1248,19 +1209,22 @@ function weekOf(day){ if(day<W[0].w) return 0; for(let i=0;i<W.length;i++) if(da
 const $ = id => document.getElementById(id);
 
 let start=null, entries=[], prevues=[], db=null;
+const GOAL=5000, INDIV_H=15, PARW=50, SUMMER=1200;
 const LAST=W[W.length-1].sun;
 
 function render(){
   const base = start || PLAN.base;
   const today = iso(new Date());
   const cw = weekOf(today);
-  const n=W.length, dep=Array(n).fill(0), par=Array(n).fill(0), club=Array(n).fill(0), bon=Array(n).fill(0);
+  const n=W.length, dep=Array(n).fill(0), par=Array(n).fill(0), club=Array(n).fill(0), bon=Array(n).fill(0), vir=Array(n).fill(0), ind=Array(n).fill(0);
   const prevW=Array(n).fill(0), prevDone=Array(n).fill(0), tags=Array.from({length:n},()=>[]);
   const own = entries.filter(e => !base.at || e.at > base.at);
-  for(const e of own){ const i=weekOf(e.d); ({dep,parents:par,club,bonus:bon})[e.t][i]+=e.m; }
+  const BUCK={dep,parents:par,club,bonus:bon,vir,indiv:ind};
+  for(const e of own){ const b=BUCK[e.t]; if(b) b[weekOf(e.d)]+=e.m; }
   // Toutes les saisies (même avant le point de départ) : pour savoir ce qui est déjà arrivé ou déjà dépensé
-  const depAll=Array(n).fill(0), parAll=Array(n).fill(0), depBef=Array(n).fill(0), parBef=Array(n).fill(0);
+  const depAll=Array(n).fill(0), parAll=Array(n).fill(0), depBef=Array(n).fill(0), parBef=Array(n).fill(0), virAll=Array(n).fill(0);
   for(const e of entries){ const i=weekOf(e.d); const bef=base.at && e.at<=base.at;
+    if(e.t==='vir') virAll[i]+=e.m;
     if(e.t==='dep'){ depAll[i]+=e.m; if(bef) depBef[i]+=e.m; }
     if(e.t==='parents'){ parAll[i]+=e.m; if(bef) parBef[i]+=e.m; } }
   // Paies du club : chaque paie saisie couvre la paie prévue la plus ancienne (peu importe le montant exact)
@@ -1272,8 +1236,9 @@ function render(){
   const futur = prevues.filter(p => p.d >= base.frm && p.d <= LAST);
   for(const p of futur){ const i=weekOf(p.d); prevW[i]+=p.m; if(p.d<=today) prevDone[i]+=p.m; const L=(p.l||'?').toUpperCase(); if(!tags[i].includes(L)) tags[i].push(L); }
   const sum=a=>a.reduce((x,y)=>x+y,0);
-  const ccp = base.ccp + sum(par) - sum(dep) - sum(prevDone);
-  const la  = base.la + sum(club) + sum(bon);
+  const ccp = base.ccp + sum(par) - sum(dep) - sum(prevDone) - sum(vir);
+  const la  = base.la + sum(club) + sum(bon) + sum(ind) + sum(vir);
+  const bonus = sum(bon) + sum(ind) + sum(vir);
   $('la').textContent = fmt2(Math.round(la*100)/100);
   $('ccp').textContent = fmt2(Math.round(ccp*100)/100);
 
@@ -1292,26 +1257,32 @@ function render(){
   const reste = w.budget - depAll[cw];
   const ccpEnd = ccp + pendPar - Math.max(0, reste) - (prevW[cw]-prevDone[cw]);
   const laEnd = la + pendClub;
-  const ecart = (ccpEnd + laEnd) - planEnd[cw];
 
   $('semLab').textContent = 'Cette semaine · ' + label(w);
   $('reste').textContent = reste >= 0 ? 'Il te reste ' + fmt(reste) + ' à dépenser' : 'Budget dépassé de ' + fmt(-reste);
   const pv = prevW[cw]-prevDone[cw];
   $('prevSem').textContent = pv>0 ? 'Encore '+fmt2(Math.round(pv*100)/100)+' de dépenses prévues cette semaine ('+tags[cw].join(', ')+').' : '';
-  const p=$('ecart'); const a=Math.round(ecart);
-  p.className='pill '+(a<0?'bad':'good');
-  p.textContent = a>0 ? 'En avance de '+fmt(a)+' sur le plan' : a<0 ? 'En retard de '+fmt(-a)+' sur le plan' : 'Pile dans le plan';
+  // ce qu'il pourra décaler sur le Livret A cette semaine (50 € des parents − dépenses − prévues − déjà décalé)
+  const dec = Math.round((PARW - depAll[cw] - prevW[cw] - virAll[cw])*100)/100;
+  $('decal').textContent = (virAll[cw]>0 ? 'Déjà décalé cette semaine : '+fmt2(Math.round(virAll[cw]*100)/100)+'. ' : '') + (dec>0 ? 'Sur les 50 € des parents, il reste '+fmt2(dec)+' : ce qui restera dimanche part sur le Livret A.' : '');
+  // plan sûr : Livret A d'aujourd'hui sans les bonus + paies du club encore à venir avant le 1er juillet
+  let futPay=0; for(const i of payIdx){ if(i<sW || payDone[i]) continue; futPay+=W[i].pay; }
+  const sur = la - bonus + futPay;           // plan sûr au 1er juillet (Livret A)
+  const proj = la + futPay;                  // plan sûr + bonus déjà gagnés
+  const manque = Math.max(0, GOAL - proj);
+  const p=$('ecart');
+  p.className='pill '+(manque>0?'':'good');
+  p.textContent = manque>0 ? 'Objectif '+fmt(GOAL)+' : il manque '+fmt(manque)+' (≈ '+Math.ceil(manque/INDIV_H)+' h d\'indiv)' : 'Objectif '+fmt(GOAL)+' atteint ✓';
 
   let c=ccpEnd, l=laEnd, rows=[], rc=base.ccp, rl=base.la;
   for(let i=0;i<n;i++){
     const x=W[i]; let cls='', inn, out, cc, ll;
-    if(i<cw){ rc+=par[i]-dep[i]-prevDone[i]; rl+=club[i]+bon[i]; cc=rc; ll=rl; inn=par[i]+club[i]+bon[i]; out=dep[i]+prevDone[i]; cls='past'; }
-    else if(i===cw){ cc=ccpEnd; ll=laEnd; inn=par[i]+club[i]+bon[i]+pendPar+pendClub; out=Math.max(depAll[i],x.budget)+prevW[i]; cls='now'; }
+    if(i<cw){ rc+=par[i]-dep[i]-prevDone[i]-vir[i]; rl+=club[i]+bon[i]+ind[i]+vir[i]; cc=rc; ll=rl; inn=par[i]+club[i]+bon[i]+ind[i]; out=dep[i]+prevDone[i]; cls='past'; }
+    else if(i===cw){ cc=ccpEnd; ll=laEnd; inn=par[i]+club[i]+bon[i]+ind[i]+pendPar+pendClub; out=Math.max(depAll[i],x.budget)+prevW[i]; cls='now'; }
     else { c+=x.par-x.budget-prevW[i]; l+=x.pay; cc=c; ll=l; inn=x.par+x.pay; out=x.budget+prevW[i]; }
     rows.push([label(x),ll,cc,inn,out,tags[i].length?'('+tags[i].join(', ')+')':'',cls]);
   }
-  const last=rows[n-1]; const tot=last[1]+last[2];
-  $('juillet').textContent = 'Au 1er juillet : ≈ '+fmt(tot)+' sans bonus' + (tot>=6000 ? ' ✓ objectif 6 000 € atteint' : ' · il manque '+fmt(6000-tot)+' (le comité de 400 € compte comme bonus)');
+  $('juillet').textContent = 'Livret A au 1er juillet · plan sûr '+fmt(sur)+' · bonus gagnés '+fmt(bonus)+' · projection '+fmt(proj)+'. Puis + '+fmt(SUMMER)+' de paies d\'été (2/07, 2/08, 2/09).';
   const t=$('tab'); t.replaceChildren();
   const hr=t.insertRow(); ['Semaine','Livret A','CCP','Rentrées','Sorties',''].forEach(h=>{const th=document.createElement('th');th.textContent=h;hr.appendChild(th);});
   for(const r of rows){ const tr=t.insertRow(); if(r[6]) tr.className=r[6];
@@ -1328,8 +1299,8 @@ function render(){
   $('histSum').textContent='Historique de mes saisies ('+list.length+')';
   h.replaceChildren();
   if(!list.length){ const li=document.createElement('li'); li.className='muted'; li.textContent='Rien pour l\'instant.'; h.appendChild(li); return; }
-  const NAMES={dep:'Dépense',club:'Club',parents:'Parents',bonus:'Bonus'};
-  for(const e of list) h.appendChild(line(dm(e.d)+'/'+e.d.slice(2,4), NAMES[e.t]||e.t, e.quoi||'', (e.t==='dep'?'−':'+')+fmt2(e.m), 'saisies', e.id));
+  const NAMES={dep:'Dépense',club:'Club',parents:'Parents',bonus:'Bonus',vir:'→ Livret A',indiv:'Indiv'};
+  for(const e of list) h.appendChild(line(dm(e.d)+'/'+e.d.slice(2,4), NAMES[e.t]||e.t, e.quoi||'', (e.t==='dep'?'−':e.t==='vir'?'⇄ ':'+')+fmt2(e.m), 'saisies', e.id));
 }
 function line(date,kind,quoi,amount,coll,id){
   const li=document.createElement('li');
@@ -1344,8 +1315,8 @@ function line(date,kind,quoi,amount,coll,id){
 }
 function say(t){ $('msg').textContent=t; }
 
-const NOMS={dep:'Dépense',club:'Paie du club',parents:'Parents',bonus:'Bonus'};
-const DEST={dep:'sort du CCP',club:'va sur le Livret A',parents:'va sur le CCP',bonus:'va sur le Livret A'};
+const NOMS={dep:'Dépense',club:'Paie du club',parents:'Parents',bonus:'Bonus',vir:'Virement vers le Livret A',indiv:'Indiv'};
+const DEST={dep:'sort du CCP',club:'va sur le Livret A',parents:'va sur le CCP',bonus:'va sur le Livret A',vir:'passe du CCP au Livret A',indiv:'va sur le Livret A'};
 let choix=null;
 function fermer(){ choix=null; $('saisie').hidden=true; $('montant').value=''; $('quoi').value=''; document.querySelectorAll('#choix button').forEach(x=>x.classList.remove('on')); }
 document.querySelectorAll('#choix button').forEach(btn=>btn.addEventListener('click',()=>{
@@ -1359,7 +1330,7 @@ $('f').addEventListener('submit',async e=>{ e.preventDefault();
   if(!db){ say('La sauvegarde n\'est pas disponible ici.'); return; }
   const t=choix; $('valider').disabled=true;
   try{ const quoi=$('quoi').value.trim().slice(0,80); const doc={t,m,d:iso(new Date()),at:Date.now()}; if(quoi) doc.quoi=quoi;
-    await db.collection('saisies').add(doc); fermer(); say(NOMS[t]+' de '+fmt2(m)+' enregistrée.');
+    await db.collection('saisies').add(doc); fermer(); say(NOMS[t]+' de '+fmt2(m)+' enregistré'+(t==='dep'?'e':'')+'.');
   }catch(err){ say('Pas enregistré ('+(err&&err.code||'erreur')+'). Réessaie.'); }
   $('valider').disabled=false; });
 $('pr').addEventListener('change',()=>{ $('pnl').hidden = $('pr').value==='1'; });
