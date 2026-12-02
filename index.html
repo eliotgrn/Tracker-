@@ -634,9 +634,10 @@ pre.sum{white-space:pre-wrap;background:var(--surface);border:1px solid var(--li
         <button type="button" class="in" data-t="vir">Vers Livret A</button>
         <button type="button" class="in" data-t="club">Paie club</button>
         <button type="button" class="in" data-t="indiv">Indiv</button>
-        <button type="button" class="in" data-t="bonus">Bonus</button>
+        <button type="button" class="in" data-t="bonus">Bonus Livret A</button>
+        <button type="button" class="in" data-t="bccp">Bonus CCP</button>
       </div>
-      <div class="lab" id="aide">Dépense sort du CCP · Parents arrive sur le CCP · Vers Livret A passe du CCP au Livret A · Paie club, Indiv et Bonus vont sur le Livret A</div>
+      <div class="lab" id="aide">Dépense sort du CCP · Parents arrive sur le CCP · Vers Livret A passe du CCP au Livret A · Paie club, Indiv et Bonus Livret A vont sur le Livret A · Bonus CCP arrive sur le CCP</div>
       <div class="saisie" id="saisie" hidden>
         <div class="stype" id="stype"></div>
         <input id="montant" inputmode="decimal" placeholder="Montant en €" aria-label="Montant en euros">
@@ -1216,10 +1217,10 @@ function render(){
   const base = start || PLAN.base;
   const today = iso(new Date());
   const cw = weekOf(today);
-  const n=W.length, dep=Array(n).fill(0), par=Array(n).fill(0), club=Array(n).fill(0), bon=Array(n).fill(0), vir=Array(n).fill(0), ind=Array(n).fill(0);
+  const n=W.length, dep=Array(n).fill(0), par=Array(n).fill(0), club=Array(n).fill(0), bon=Array(n).fill(0), vir=Array(n).fill(0), ind=Array(n).fill(0), bcc=Array(n).fill(0);
   const prevW=Array(n).fill(0), prevDone=Array(n).fill(0), tags=Array.from({length:n},()=>[]);
   const own = entries.filter(e => !base.at || e.at > base.at);
-  const BUCK={dep,parents:par,club,bonus:bon,vir,indiv:ind};
+  const BUCK={dep,parents:par,club,bonus:bon,vir,indiv:ind,bccp:bcc};
   for(const e of own){ const b=BUCK[e.t]; if(b) b[weekOf(e.d)]+=e.m; }
   // Toutes les saisies (même avant le point de départ) : pour savoir ce qui est déjà arrivé ou déjà dépensé
   const depAll=Array(n).fill(0), parAll=Array(n).fill(0), depBef=Array(n).fill(0), parBef=Array(n).fill(0), virAll=Array(n).fill(0);
@@ -1236,7 +1237,7 @@ function render(){
   const futur = prevues.filter(p => p.d >= base.frm && p.d <= LAST);
   for(const p of futur){ const i=weekOf(p.d); prevW[i]+=p.m; if(p.d<=today) prevDone[i]+=p.m; const L=(p.l||'?').toUpperCase(); if(!tags[i].includes(L)) tags[i].push(L); }
   const sum=a=>a.reduce((x,y)=>x+y,0);
-  const ccp = base.ccp + sum(par) - sum(dep) - sum(prevDone) - sum(vir);
+  const ccp = base.ccp + sum(par) + sum(bcc) - sum(dep) - sum(prevDone) - sum(vir);
   const la  = base.la + sum(club) + sum(bon) + sum(ind) + sum(vir);
   const bonus = sum(bon) + sum(ind) + sum(vir);
   $('la').textContent = fmt2(Math.round(la*100)/100);
@@ -1299,7 +1300,7 @@ function render(){
   $('histSum').textContent='Historique de mes saisies ('+list.length+')';
   h.replaceChildren();
   if(!list.length){ const li=document.createElement('li'); li.className='muted'; li.textContent='Rien pour l\'instant.'; h.appendChild(li); return; }
-  const NAMES={dep:'Dépense',club:'Club',parents:'Parents',bonus:'Bonus',vir:'→ Livret A',indiv:'Indiv'};
+  const NAMES={dep:'Dépense',club:'Club',parents:'Parents',bonus:'Bonus Livret A',vir:'→ Livret A',indiv:'Indiv',bccp:'Bonus CCP'};
   for(const e of list) h.appendChild(line(dm(e.d)+'/'+e.d.slice(2,4), NAMES[e.t]||e.t, e.quoi||'', (e.t==='dep'?'−':e.t==='vir'?'⇄ ':'+')+fmt2(e.m), 'saisies', e.id));
 }
 function line(date,kind,quoi,amount,coll,id){
@@ -1315,8 +1316,8 @@ function line(date,kind,quoi,amount,coll,id){
 }
 function say(t){ $('msg').textContent=t; }
 
-const NOMS={dep:'Dépense',club:'Paie du club',parents:'Parents',bonus:'Bonus',vir:'Virement vers le Livret A',indiv:'Indiv'};
-const DEST={dep:'sort du CCP',club:'va sur le Livret A',parents:'va sur le CCP',bonus:'va sur le Livret A',vir:'passe du CCP au Livret A',indiv:'va sur le Livret A'};
+const NOMS={dep:'Dépense',club:'Paie du club',parents:'Parents',bonus:'Bonus Livret A',vir:'Virement vers le Livret A',indiv:'Indiv',bccp:'Bonus CCP'};
+const DEST={dep:'sort du CCP',club:'va sur le Livret A',parents:'va sur le CCP',bonus:'va sur le Livret A',vir:'passe du CCP au Livret A',indiv:'va sur le Livret A',bccp:'arrive sur le CCP'};
 let choix=null;
 function fermer(){ choix=null; $('saisie').hidden=true; $('montant').value=''; $('quoi').value=''; document.querySelectorAll('#choix button').forEach(x=>x.classList.remove('on')); }
 document.querySelectorAll('#choix button').forEach(btn=>btn.addEventListener('click',()=>{
