@@ -288,7 +288,7 @@ pre.sum{white-space:pre-wrap;background:var(--surface);border:1px solid var(--li
 #app-fin h1{font-size:1.5rem}
 #app-fin h2{font-size:1.05rem;margin-bottom:8px}
 #app-fin .muted{color:var(--muted);font-size:.85rem}
-#app-fin .bal{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#app-fin .bal{display:grid;grid-template-columns:1fr;gap:10px}
 #app-fin .tile{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 #app-fin .tile .l{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 #app-fin .tile .v{font-family:var(--display);font-weight:700;font-size:1.6rem;font-variant-numeric:tabular-nums}
@@ -410,7 +410,7 @@ pre.sum{white-space:pre-wrap;background:var(--surface);border:1px solid var(--li
   <div><div class="e">Bonjour Eliot</div><h1>Finance</h1><p class="lead">Que veux-tu ouvrir ?</p></div>
   <a class="door p3" href="#finance">
     <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/></svg></span>
-    <span><h2>Gestion financière</h2><p>Mon compteur, Livret A et CCP · objectif 5 000 € sur le Livret A au 3 juillet</p></span><span class="go">›</span></a>
+    <span><h2>Gestion financière</h2><p>Mon compteur, Livret A et CCP · objectif 5 100 € d'avoir total au 3 juillet</p></span><span class="go">›</span></a>
   <section class="synccard" id="compte">
     <div class="sch"><span>Mon compte</span><span class="sb" id="csb" data-mode=""></span></div>
     <div id="cOff">
@@ -437,7 +437,7 @@ pre.sum{white-space:pre-wrap;background:var(--surface);border:1px solid var(--li
 
 
 <div id="app-fin" hidden>
-<nav class="homebar"><a href="#">‹ Accueil</a><a class="more" href="#plan">Mon plan 5 000 € ›</a></nav>
+<nav class="homebar"><a href="#">‹ Accueil</a><a class="more" href="#plan">Mon plan 5 100 € ›</a></nav>
 <main class="wrap">
   <header>
     <h1>Mon compteur</h1>
@@ -445,8 +445,7 @@ pre.sum{white-space:pre-wrap;background:var(--surface);border:1px solid var(--li
   </header>
 
   <section class="bal">
-    <div class="tile"><div class="l">Livret A</div><div class="v" id="la">—</div></div>
-    <div class="tile"><div class="l">CCP</div><div class="v" id="ccp">—</div></div>
+    <div class="tile"><div class="l">Mon avoir total</div><div class="v" id="tot">—</div></div>
   </section>
 
   <section class="week" aria-live="polite">
@@ -467,10 +466,8 @@ pre.sum{white-space:pre-wrap;background:var(--surface);border:1px solid var(--li
         <button type="button" class="in" data-t="parents">Parents</button>
         <button type="button" class="in" data-t="indiv">Indiv</button>
         <button type="button" class="in" data-t="bonus">Bonus</button>
-        <button type="button" class="in" data-t="vir">Virement CCP → Livret A</button>
-        <button type="button" class="in" data-t="vla">Livret A → CCP</button>
       </div>
-      <div class="lab" id="aide">Tout ce qui rentre (club, parents, indivs, bonus) va sur le CCP · Dès que le CCP dépasse 1 100 €, vire 1 000 € sur le Livret A</div>
+      <div class="lab" id="aide">Dépense : ce qui sort · Paie club, Parents, Indiv, Bonus : ce qui rentre</div>
       <div class="saisie" id="saisie" hidden>
         <div class="stype" id="stype"></div>
         <input id="montant" inputmode="decimal" placeholder="Montant en €" aria-label="Montant en euros">
@@ -504,7 +501,7 @@ pre.sum{white-space:pre-wrap;background:var(--surface);border:1px solid var(--li
     <div class="scroll"><table id="tab"></table></div>
   </section>
 
-  <p class="foot">Règles : tout ce qui rentre (paie du club, parents, indivs, bonus) va sur le CCP. Dès que le CCP dépasse 1 100 €, je vire 1 000 € sur le Livret A et je le note avec « Virement CCP → Livret A ». Le CCP ne descend jamais sous 100 €. Budget : 20 € par semaine (30 € des parents mis de côté) ; les dépenses prévues (Claude, Alma…) se déduisent toutes seules du CCP à leur date.</p>
+  <p class="foot">Règles : je compte mon avoir total (tous mes comptes ensemble). Je dépense 20 € par semaine et je mets de côté au moins 30 € des 50 € des parents. La paie du club (300 € le 2 du mois) s'ajoute. Indivs et comité sont des bonus. Les dépenses prévues (Claude, Alma…) se déduisent toutes seules à leur date.</p>
 
   <details class="histbox">
     <summary id="histSum">Historique de mes saisies</summary>
@@ -518,8 +515,8 @@ pre.sum{white-space:pre-wrap;background:var(--surface);border:1px solid var(--li
 <main class="wrap">
   <header>
     <p class="eyebrow">Plan d'épargne · recalé sur le réel le 5/12/2026</p>
-    <h1>5 000 € sur le Livret A au 3 juillet 2027</h1>
-    <p class="sub">Paie du club 300 € par mois, quoi qu'il arrive · 20 € de dépenses par semaine</p>
+    <h1>5 100 € d'avoir total au 3 juillet 2027</h1>
+    <p class="sub">5 200 € si possible · paie du club 300 € par mois · 20 € de dépenses par semaine</p>
   </header>
 
   <div class="rule">Le plan ne compte que le sûr : club et parents.<br>Indivs et comité, c'est du bonus.</div>
@@ -527,35 +524,33 @@ pre.sum{white-space:pre-wrap;background:var(--surface);border:1px solid var(--li
   <section>
     <h2>Mes règles</h2>
     <ol>
-      <li><b>Tout ce qui rentre va sur le CCP</b> : paie du club (300 € vers le 2 du mois), 50 € des parents chaque dimanche, indivs, bonus.</li>
-      <li><b>Dès que le CCP dépasse 1 100 €, je vire 1 000 € sur le Livret A</b> et je le note avec « Virement CCP → Livret A ».</li>
-      <li><b>Mon CCP ne descend jamais sous 100 €.</b></li>
-      <li><b>Je dépense 20 € par semaine</b> et je mets de côté au moins 30 € des parents. Claude (C) et Alma (A) se déduisent tout seuls.</li>
+      <li><b>Je compte mon avoir total</b> : tous mes comptes ensemble.</li>
+      <li><b>Je dépense 20 € par semaine</b> et je mets de côté au moins 30 € des 50 € des parents (plus quand c'est possible).</li>
+      <li><b>La paie du club, 300 € par mois quoi qu'il arrive</b>, arrive vers le 2 du mois suivant.</li>
+      <li><b>Claude (C) et Alma (A)</b> se déduisent tout seuls à leur date.</li>
     </ol>
   </section>
 
   <section>
     <h2>Où j'en suis (5/12/2026)</h2>
     <div class="scroll"><table>
-      <tr><td>Livret A</td><td class="n">1 000 €</td></tr>
-      <tr><td>CCP (après les 200 € du prêt remboursé)</td><td class="n">612,10 €</td></tr>
-      <tr class="goal"><td>Total</td><td class="n">1 612 €</td></tr>
+      <tr class="goal"><td>Avoir total (après les 200 € du prêt remboursé)</td><td class="n">1 612 €</td></tr>
     </table></div>
   </section>
 
   <section>
     <h2>Au 3 juillet</h2>
     <div class="scroll"><table>
-      <tr><td>Plan sûr : soldes + 7 paies du club + 30 € des parents mis de côté chaque semaine, moins Claude et Alma</td><td class="n">≈ 4 320 €</td></tr>
+      <tr><td>Plan sûr : 1 612 € + 7 paies du club + 30 € des parents par semaine, moins Claude et Alma</td><td class="n">≈ 4 320 €</td></tr>
       <tr><td>+ comité (400 €)</td><td class="n">≈ 4 720 €</td></tr>
-      <tr class="goal"><td>+ ≈ 16 h d'indiv (18 €/h)</td><td class="n">5 000 € ✓</td></tr>
+      <tr class="goal"><td>+ ≈ 22 h d'indiv (18 €/h)</td><td class="n">5 100 € ✓</td></tr>
+      <tr><td>+ ≈ 5 h d'indiv de plus</td><td class="n">5 200 €</td></tr>
     </table></div>
-    <div class="note" style="margin-top:12px"><b>Le 3 juillet, je vire tout mon CCP sur le Livret A.</b> Sans bonus il manque ≈ 680 € : le comité et une quinzaine d'heures d'indiv suffisent. Chaque euro économisé en plus sur les 50 € des parents, c'est de la marge.</div>
+    <div class="note" style="margin-top:12px"><b>Sans bonus il manque ≈ 780 € pour 5 100 €.</b> Le comité et une vingtaine d'heures d'indiv suffisent. Chaque euro économisé en plus sur les 50 € des parents, c'est de la marge.</div>
     <p class="small"><a href="#finance" style="color:var(--accent);font-weight:600">Mon compteur →</a> le tableau semaine par semaine, recalculé en direct avec mes vraies saisies.</p>
   </section>
 </main>
 </div>
-
 <script>
 (function(){
 
@@ -572,7 +567,7 @@ function weekOf(day){ if(day<W[0].w) return 0; for(let i=0;i<W.length;i++) if(da
 const $ = id => document.getElementById(id);
 
 let start=null, entries=[], prevues=[], db=null;
-const GOAL=5000, INDIV_H=18, PALIER=1000, SEUIL=1100;
+const GOAL=5100, GOAL2=5200, INDIV_H=18, PALIER=1000;
 const LAST=W[W.length-1].sun;
 
 function render(){
@@ -592,8 +587,7 @@ function render(){
   const ccp = base.ccp + sum(par) + sum(club) + sum(bon) + sum(vla) - sum(dep) - sum(prevDone) - sum(vir);
   const la  = base.la + sum(vir) - sum(vla);
   const bonus = sum(bon);
-  $('la').textContent = fmt2(Math.round(la*100)/100);
-  $('ccp').textContent = fmt2(Math.round(ccp*100)/100);
+  $('tot').textContent = fmt2(Math.round((la+ccp)*100)/100);
 
   // plan de référence (total Livret A + CCP en fin de semaine, sans bonus)
   const planEnd=[]; { let t=base.ccp+base.la; for(let i=0;i<n;i++){ t+=W[i].par+W[i].pay-W[i].budget-prevW[i]; planEnd.push(t); } }
@@ -609,7 +603,7 @@ function render(){
 
   $('semLab').textContent = 'Cette semaine · ' + label(w);
   $('reste').textContent = reste >= 0 ? 'Il te reste ' + fmt(reste) + ' à dépenser' : 'Budget dépassé de ' + fmt(-reste);
-  $('decal').textContent = ccp>SEUIL ? 'Ton CCP dépasse '+fmt(SEUIL)+' : vire '+fmt(PALIER)+' sur le Livret A.' : 'Prochain virement de '+fmt(PALIER)+' vers le Livret A quand le CCP dépassera '+fmt(SEUIL)+'.';
+  $('decal').textContent = '';
   const pv = prevW[cw]-prevDone[cw];
   $('prevSem').textContent = pv>0 ? 'Encore '+fmt2(Math.round(pv*100)/100)+' de dépenses prévues cette semaine ('+tags[cw].join(', ')+').' : '';
   const p=$('ecart'); const a=Math.round(ecart);
@@ -625,14 +619,15 @@ function render(){
     rows.push([label(x),ll,cc,inn,out,tags[i].length?'('+tags[i].join(', ')+')':'',cls]);
   }
   const last=rows[n-1]; const tot=last[1]+last[2];
-  // objectif sur le Livret A : le 3 juillet, tout le CCP passe sur le Livret A
-  const manque=Math.max(0,GOAL-tot);
-  $('juillet').textContent = 'Au 3 juillet : ≈ '+fmt(tot)+' à mettre sur le Livret A (Livret A '+fmt(last[1])+' + CCP '+fmt(last[2])+(bonus>0?', dont '+fmt(bonus)+' de bonus déjà gagnés':'')+'). '
-    + (manque>0 ? 'Pour '+fmt(GOAL)+', il manque '+fmt(manque)+' de bonus : comité 400 €'+(manque>400?' + ≈ '+Math.ceil((manque-400)/INDIV_H)+' h d\'indiv à '+INDIV_H+' €':'')+'.' : 'Objectif '+fmt(GOAL)+' atteint ✓');
+  const manque=Math.max(0,GOAL-tot), manque2=Math.max(0,GOAL2-tot);
+  const hInd=m=>Math.ceil(Math.max(0,m-400)/INDIV_H);
+  $('juillet').textContent = 'Au 3 juillet : ≈ '+fmt(tot)+' sans bonus'+(bonus>0?' (dont '+fmt(bonus)+' de bonus déjà gagnés)':'')+'. '
+    + (manque>0 ? 'Pour '+fmt(GOAL)+', il manque '+fmt(manque)+' : comité 400 €'+(manque>400?' + ≈ '+hInd(manque)+' h d\'indiv':'')+'. ' : 'Objectif '+fmt(GOAL)+' atteint ✓ ')
+    + (manque2>0 ? 'Pour '+fmt(GOAL2)+' : ≈ '+hInd(manque2)+' h d\'indiv avec le comité.' : 'Et même '+fmt(GOAL2)+' ✓');
   const t=$('tab'); t.replaceChildren();
-  const hr=t.insertRow(); ['Semaine','Livret A','CCP','Rentrées','Sorties',''].forEach(h=>{const th=document.createElement('th');th.textContent=h;hr.appendChild(th);});
+  const hr=t.insertRow(); ['Semaine','Avoir total','Rentrées','Sorties',''].forEach(h=>{const th=document.createElement('th');th.textContent=h;hr.appendChild(th);});
   for(const r of rows){ const tr=t.insertRow(); if(r[6]) tr.className=r[6];
-    [r[0],fmt(r[1]).replace(' €',''),fmt(r[2]).replace(' €',''),r[3]?'+'+Math.round(r[3]):'0',r[4]?'−'+Math.round(r[4]):'0',r[5]].forEach((v,k)=>{const td=tr.insertCell();td.textContent=v;if(k===5)td.className='tag';}); }
+    [r[0],fmt(r[1]+r[2]).replace(' €',''),r[3]?'+'+Math.round(r[3]):'0',r[4]?'−'+Math.round(r[4]):'0',r[5]].forEach((v,k)=>{const td=tr.insertCell();td.textContent=v;if(k===4)td.className='tag';}); }
 
   // dépenses prévues à venir
   const pl=$('prevList'); pl.replaceChildren();
