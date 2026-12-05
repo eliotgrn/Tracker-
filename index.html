@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#f2f4f1">
 <style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head><body>
-<script>window.VIE_SEED={"reglages": {"depart": {"at": 1796491332012, "ccp": 612.1, "frm": "2026-12-07", "la": 1000, "note": "Soldes réels du samedi 05/12/2026 (Livret A 1 000 €, CCP 612,10 €)."}}, "prevues": {"alma-2026-12": {"at": 1795982965254, "d": "2026-12-31", "l": "A", "m": 33, "quoi": "Alma, échéance 2/3"}, "alma-2027-01": {"at": 1795982965254, "d": "2027-01-31", "l": "A", "m": 33, "quoi": "Alma, échéance 3/3"}, "claude-2026-12": {"at": 1795982965254, "d": "2026-12-02", "l": "C", "m": 21.6, "quoi": "Abonnement Claude"}, "claude-2027-01": {"at": 1795982965254, "d": "2027-01-02", "l": "C", "m": 21.6, "quoi": "Abonnement Claude"}, "claude-2027-02": {"at": 1795982965254, "d": "2027-02-02", "l": "C", "m": 21.6, "quoi": "Abonnement Claude"}, "claude-2027-03": {"at": 1795982965254, "d": "2027-03-02", "l": "C", "m": 21.6, "quoi": "Abonnement Claude"}, "claude-2027-04": {"at": 1795982965254, "d": "2027-04-02", "l": "C", "m": 21.6, "quoi": "Abonnement Claude"}, "claude-2027-05": {"at": 1795982965254, "d": "2027-05-02", "l": "C", "m": 21.6, "quoi": "Abonnement Claude"}, "claude-2027-06": {"at": 1795982965254, "d": "2027-06-02", "l": "C", "m": 21.6, "quoi": "Abonnement Claude"}}};</script>
+<script>window.VIE_SEED={"reglages": {"depart": {"at": 1796491332012, "ccp": 612.1, "frm": "2026-12-07", "la": 1000, "note": "Avoir total réel du samedi 05/12/2026 : 1 612,10 €."}}, "prevues": {"alma-2026-12": {"at": 1795982965254, "d": "2026-12-31", "l": "A", "m": 33, "quoi": "Alma, échéance 2/3"}, "alma-2027-01": {"at": 1795982965254, "d": "2027-01-31", "l": "A", "m": 33, "quoi": "Alma, échéance 3/3"}, "claude-2026-12": {"at": 1795982965254, "d": "2026-12-02", "l": "C", "m": 21.6, "quoi": "Abonnement Claude"}, "claude-2027-01": {"at": 1795982965254, "d": "2027-01-02", "l": "C", "m": 21.6, "quoi": "Abonnement Claude"}, "claude-2027-02": {"at": 1795982965254, "d": "2027-02-02", "l": "C", "m": 21.6, "quoi": "Abonnement Claude"}, "claude-2027-03": {"at": 1795982965254, "d": "2027-03-02", "l": "C", "m": 21.6, "quoi": "Abonnement Claude"}, "claude-2027-04": {"at": 1795982965254, "d": "2027-04-02", "l": "C", "m": 21.6, "quoi": "Abonnement Claude"}, "claude-2027-05": {"at": 1795982965254, "d": "2027-05-02", "l": "C", "m": 21.6, "quoi": "Abonnement Claude"}, "claude-2027-06": {"at": 1795982965254, "d": "2027-06-02", "l": "C", "m": 21.6, "quoi": "Abonnement Claude"}}};</script>
 <script src="store.js"></script>
 <title>Finance</title>
 
@@ -410,7 +410,7 @@ pre.sum{white-space:pre-wrap;background:var(--surface);border:1px solid var(--li
   <div><div class="e">Bonjour Eliot</div><h1>Finance</h1><p class="lead">Que veux-tu ouvrir ?</p></div>
   <a class="door p3" href="#finance">
     <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/></svg></span>
-    <span><h2>Gestion financière</h2><p>Mon compteur, Livret A et CCP · objectif 5 100 € d'avoir total au 3 juillet</p></span><span class="go">›</span></a>
+    <span><h2>Gestion financière</h2><p>Mon compteur · objectif 5 100 € d'avoir total au 3 juillet</p></span><span class="go">›</span></a>
   <section class="synccard" id="compte">
     <div class="sch"><span>Mon compte</span><span class="sb" id="csb" data-mode=""></span></div>
     <div id="cOff">
@@ -490,7 +490,7 @@ pre.sum{white-space:pre-wrap;background:var(--surface);border:1px solid var(--li
       </div>
       <input id="pq" placeholder="C'est quoi ? (facultatif)" aria-label="C'est quoi ? (facultatif)" maxlength="80">
       <button type="submit" class="in">Ajouter au plan</button>
-      <div class="msg" id="pmsg">Elle se déduit toute seule du CCP à sa date : pas besoin de la saisir en dépense.</div>
+      <div class="msg" id="pmsg">Elle se déduit toute seule de ton avoir total à sa date : pas besoin de la saisir en dépense.</div>
     </form>
     <ul class="hist" id="prevList"></ul>
   </details>
@@ -576,11 +576,11 @@ function render(){
   const cw = weekOf(today);
   const n=W.length, dep=Array(n).fill(0), par=Array(n).fill(0), club=Array(n).fill(0), bon=Array(n).fill(0), vir=Array(n).fill(0), vla=Array(n).fill(0);
   const prevW=Array(n).fill(0), prevDone=Array(n).fill(0), tags=Array.from({length:n},()=>[]);
-  // seules les saisies après le point de départ comptent ; indivs et bonus vont sur le CCP comme le reste
+  // seules les saisies après le point de départ comptent ; indivs et bonus comptent comme le reste
   const own = entries.filter(e => !base.at || e.at > base.at);
   const BUCK={dep,parents:par,club,bonus:bon,indiv:bon,vir,vla};
   for(const e of own){ const b=BUCK[e.t]; if(b) b[weekOf(e.d)]+=e.m; }
-  // dépenses prévues : comptées dans les sorties de leur semaine, déduites toutes seules du CCP à leur date
+  // dépenses prévues : comptées dans les sorties de leur semaine, déduites toutes seules à leur date
   const futur = prevues.filter(p => p.d >= base.frm && p.d <= LAST);
   for(const p of futur){ const i=weekOf(p.d); prevW[i]+=p.m; if(p.d<=today) prevDone[i]+=p.m; const L=(p.l||'?').toUpperCase(); if(!tags[i].includes(L)) tags[i].push(L); }
   const sum=a=>a.reduce((x,y)=>x+y,0);
@@ -589,7 +589,7 @@ function render(){
   const bonus = sum(bon);
   $('tot').textContent = fmt2(Math.round((la+ccp)*100)/100);
 
-  // plan de référence (total Livret A + CCP en fin de semaine, sans bonus)
+  // plan de référence (avoir total en fin de semaine, sans bonus)
   const planEnd=[]; { let t=base.ccp+base.la; for(let i=0;i<n;i++){ t+=W[i].par+W[i].pay-W[i].budget-prevW[i]; planEnd.push(t); } }
 
   const w = W[cw];
@@ -636,11 +636,11 @@ function render(){
   for(const e of avenir) pl.appendChild(line(dm(e.d)+'/'+e.d.slice(2,4), '('+(e.l||'?').toUpperCase()+')', e.quoi||'', '−'+fmt2(e.m), 'prevues', e.id));
 
   // historique complet
-  const h=$('hist'); const list=[...entries].sort((a,b)=>b.at-a.at);
+  const h=$('hist'); const list=entries.filter(e=>e.t!=='vir'&&e.t!=='vla').sort((a,b)=>b.at-a.at);
   $('histSum').textContent='Historique de mes saisies ('+list.length+')';
   h.replaceChildren();
   if(!list.length){ const li=document.createElement('li'); li.className='muted'; li.textContent='Rien pour l\'instant.'; h.appendChild(li); return; }
-  const NAMES={dep:'Dépense',club:'Club',parents:'Parents',bonus:'Bonus',vir:'→ Livret A',indiv:'Indiv',vla:'→ CCP'};
+  const NAMES={dep:'Dépense',club:'Club',parents:'Parents',bonus:'Bonus',indiv:'Indiv'};
   for(const e of list) h.appendChild(line(dm(e.d)+'/'+e.d.slice(2,4), NAMES[e.t]||e.t, e.quoi||'', (e.t==='dep'?'−':(e.t==='vir'||e.t==='vla')?'⇄ ':'+')+fmt2(e.m), 'saisies', e.id));
 }
 function line(date,kind,quoi,amount,coll,id){
@@ -656,8 +656,8 @@ function line(date,kind,quoi,amount,coll,id){
 }
 function say(t){ $('msg').textContent=t; }
 
-const NOMS={dep:'Dépense',club:'Paie du club',parents:'Parents',bonus:'Bonus',vir:'Virement vers le Livret A',indiv:'Indiv',vla:'Virement vers le CCP'};
-const DEST={dep:'sort du CCP',club:'va sur le CCP',parents:'va sur le CCP',bonus:'va sur le CCP',vir:'passe du CCP au Livret A',indiv:'va sur le CCP',vla:'passe du Livret A au CCP'};
+const NOMS={dep:'Dépense',club:'Paie du club',parents:'Parents',bonus:'Bonus',indiv:'Indiv'};
+const DEST={dep:'sort de ton avoir total',club:'s\'ajoute à ton avoir total',parents:'s\'ajoute à ton avoir total',bonus:'s\'ajoute à ton avoir total',indiv:'s\'ajoute à ton avoir total'};
 let choix=null;
 function fermer(){ choix=null; $('saisie').hidden=true; $('montant').value=''; $('quoi').value=''; document.querySelectorAll('#choix button').forEach(x=>x.classList.remove('on')); }
 document.querySelectorAll('#choix button').forEach(btn=>btn.addEventListener('click',()=>{

@@ -72,7 +72,7 @@ Un champ absent prend sa valeur vide ; mieux vaut écrire le document complet.
 
 | Champ | Type | Sens |
 |---|---|---|
-| `t` | `"dep"`, `"club"`, `"parents"`, `"indiv"`, `"bonus"`, `"vir"`, `"vla"` | Dépense (sort du CCP) · paie du club, argent des parents, indiv, bonus (comité, cadeaux…) : **tout va sur le CCP** · `vir` = virement du CCP vers le Livret A (les paliers de 1 000 €) · `vla` = virement du Livret A vers le CCP. |
+| `t` | `"dep"`, `"club"`, `"parents"`, `"indiv"`, `"bonus"` | Dépense (sort de l'avoir total) · paie du club, argent des parents, indiv, bonus (comité, cadeaux…) : s'ajoutent à l'avoir total. Eliot ne distingue plus Livret A et CCP : les anciens `vir`/`vla` (virements internes) sont ignorés et masqués. |
 | `m` | nombre (€, 2 décimales), **toujours positif** | Montant. |
 | `d` | `"AAAA-MM-JJ"` | Date du mouvement. |
 | `at` | ms (epoch) | Heure de saisie. **Doit être postérieure à `reglages/depart.at`**, sinon la saisie n'est pas comptée. |
@@ -164,11 +164,3 @@ SELECT id, data, maj FROM items WHERE col = 'saisies' AND del = 0 ORDER BY maj D
 - **Objectif** (5/12) : **5 100 € d'avoir total** (tous comptes) au 3 juillet 2027, 5 200 € si possible. Eliot ne raisonne plus en Livret A / CCP : l'appli n'affiche que le total (les types `vir`/`vla` restent acceptés mais n'ont plus de bouton).
 - **Plan sûr** (`const PLAN`) : paie du club fixe 300 €/mois le 2 du mois suivant (7 paies, 2/01 → 2/07), parents 50 € chaque dimanche (sauf le 13/12/2026), budget 20 €/semaine, Claude et Alma en dépenses prévues. Aucun bonus (indivs 18 €/h, comité 400 €). Sans bonus ≈ 4 320 €.
 
-Exemple SQL :
-
-```sql
--- Eliot vire un palier de 1 000 € du CCP vers le Livret A
-INSERT INTO items (uid, col, id, data, maj, del) VALUES ((SELECT id FROM users LIMIT 1), 'saisies', 'cl' || CAST(unixepoch('subsec')*1000 AS INTEGER),
-  json_object('t','vir','m',1000,'d',date('now','localtime'),'at',CAST(unixepoch('subsec')*1000 AS INTEGER),'quoi','Palier Livret A'),
-  CAST(unixepoch('subsec')*1000 AS INTEGER), 0);
-```
