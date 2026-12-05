@@ -72,7 +72,7 @@ Un champ absent prend sa valeur vide ; mieux vaut écrire le document complet.
 
 | Champ | Type | Sens |
 |---|---|---|
-| `t` | `"vla"` (virement du Livret A vers le CCP), `"dep"`, `"parents"`, `"vir"`, `"club"`, `"indiv"`, `"bonus"` | Dépense (sort du CCP) · argent des parents (va sur le CCP) · **virement vers le Livret A** (sort du CCP, entre sur le Livret A ; bonus) · paie du club (va sur le Livret A ; c'est le plan sûr) · **indiv** (séance individuelle, va sur le Livret A ; bonus) · bonus (comité, cadeaux… va sur le Livret A). |
+| `t` | `"dep"`, `"club"`, `"parents"`, `"indiv"`, `"bonus"`, `"vir"`, `"vla"` | Dépense (sort du CCP) · paie du club, argent des parents, indiv, bonus (comité, cadeaux…) : **tout va sur le CCP** · `vir` = virement du CCP vers le Livret A (les paliers de 1 000 €) · `vla` = virement du Livret A vers le CCP. |
 | `m` | nombre (€, 2 décimales), **toujours positif** | Montant. |
 | `d` | `"AAAA-MM-JJ"` | Date du mouvement. |
 | `at` | ms (epoch) | Heure de saisie. **Doit être postérieure à `reglages/depart.at`**, sinon la saisie n'est pas comptée. |
@@ -159,23 +159,18 @@ SELECT id, data, maj FROM items WHERE col = 'saisies' AND del = 0 ORDER BY maj D
 ```
 
 
-## Plan d'argent (depuis le 2/12/2026)
+## Plan d'argent (depuis le 5/12/2026)
 
-- **Plan sûr** = Livret A sans les bonus + paies du club encore à venir avant le 1er juillet (400 € vers le 2 de chaque mois). Au 2/12 : 1 350 + 6 × 400 = **3 750 €**.
-- **Bonus** = saisies `vir` + `indiv` + `bonus` postérieures à `reglages/depart.at`. **Projection** = plan sûr + bonus. **Objectif** : 5 000 € sur le Livret A au 1er juillet (manque affiché, et l'équivalent en heures d'indiv à 15 €).
-- Les 50 € des parents par semaine ne sont pas dans le plan : ce qui reste en fin de semaine se saisit en `vir`.
-- Une paie du club saisie (`club`) couvre la paie prévue la plus ancienne non reçue, quel que soit le montant.
+- **Objectif** : 6 000 € d'avoirs **totaux** (Livret A + CCP) au 1er juillet 2027.
+- **Règle** : tout ce qui rentre va sur le CCP. Dès que le CCP dépasse 1 100 €, Eliot vire 1 000 € sur le Livret A (saisie `vir`). Le CCP ne descend jamais sous 100 €.
+- **Plan** (`const PLAN` dans index.html, généré par weeks.py) : 12 h/semaine au club à 15 €/h (180 €/semaine travaillée, versés en fin de mois), parents 50 €/semaine en période scolaire, budget 28 €/semaine, 3 semaines de juin sans paie. Sans bonus ≈ 5 600 € ; avec le comité (400 €) ≈ 6 000 €.
+- L'appli affiche l'écart au plan (total Livret A + CCP) et ce qui manque pour 6 000 € (en h d'indiv à 18 €).
 
-Exemples SQL :
+Exemple SQL :
 
 ```sql
--- Eliot décale 22 € du CCP vers le Livret A (fin de semaine)
+-- Eliot vire un palier de 1 000 € du CCP vers le Livret A
 INSERT INTO items (uid, col, id, data, maj, del) VALUES ((SELECT id FROM users LIMIT 1), 'saisies', 'cl' || CAST(unixepoch('subsec')*1000 AS INTEGER),
-  json_object('t','vir','m',22,'d',date('now','localtime'),'at',CAST(unixepoch('subsec')*1000 AS INTEGER),'quoi','Reste de la semaine'),
-  CAST(unixepoch('subsec')*1000 AS INTEGER), 0);
-
--- 2 h d'indiv à 15 € = 30 €
-INSERT INTO items (uid, col, id, data, maj, del) VALUES ((SELECT id FROM users LIMIT 1), 'saisies', 'cl' || CAST(unixepoch('subsec')*1000 AS INTEGER),
-  json_object('t','indiv','m',30,'d',date('now','localtime'),'at',CAST(unixepoch('subsec')*1000 AS INTEGER),'quoi','Indiv 2 h'),
+  json_object('t','vir','m',1000,'d',date('now','localtime'),'at',CAST(unixepoch('subsec')*1000 AS INTEGER),'quoi','Palier Livret A'),
   CAST(unixepoch('subsec')*1000 AS INTEGER), 0);
 ```
