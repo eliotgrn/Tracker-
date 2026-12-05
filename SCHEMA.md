@@ -162,5 +162,5 @@ SELECT id, data, maj FROM items WHERE col = 'saisies' AND del = 0 ORDER BY maj D
 ## Plan d'argent (depuis le 5/12/2026)
 
 - **Objectif** (5/12) : **5 100 € d'avoir total** (tous comptes) au 3 juillet 2027, 5 200 € si possible. Eliot ne raisonne plus en Livret A / CCP : l'appli n'affiche que le total (les types `vir`/`vla` restent acceptés mais n'ont plus de bouton).
-- **Plan sûr** (`const PLAN`) : paie du club fixe 300 €/mois le 2 du mois suivant (7 paies, 2/01 → 2/07), parents 50 € chaque dimanche (sauf le 13/12/2026), budget 20 €/semaine, Claude et Alma en dépenses prévues. Aucun bonus (indivs 18 €/h, comité 400 €). Sans bonus ≈ 4 320 €.
+- **Plan sûr** (`const PLAN`) : paie du club fixe 300 €/mois le 2 du mois suivant (7 paies, 2/01 → 2/07), parents 50 € chaque dimanche (sauf le 13/12/2026), budget 20 €/semaine, Claude et Alma en dépenses prévues. Aucun bonus (indivs 18 €/h, comité 400 €). Sans bonus ≈ 4 300 €. Claude : 21,60 € le 9 de chaque mois (9/12 → 9/06).
 
