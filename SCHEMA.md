@@ -161,10 +161,10 @@ SELECT id, data, maj FROM items WHERE col = 'saisies' AND del = 0 ORDER BY maj D
 
 ## Plan d'argent (depuis le 5/12/2026)
 
-- **Objectif** : 6 000 € d'avoirs **totaux** (Livret A + CCP) au 1er juillet 2027.
+- **Objectif** (choisi le 5/12) : **5 000 € sur le Livret A** au 3 juillet 2027 (paie de juin du 2/07 comprise ; le 3/07, tout le CCP au-dessus de 100 € passe sur le Livret A).
 - **Règle** : tout ce qui rentre va sur le CCP. Dès que le CCP dépasse 1 100 €, Eliot vire 1 000 € sur le Livret A (saisie `vir`). Le CCP ne descend jamais sous 100 €.
-- **Plan** (`const PLAN` dans index.html, généré par weeks.py) : 12 h/semaine au club à 15 €/h (180 €/semaine travaillée, versés en fin de mois), parents 50 € chaque dimanche, vacances comprises (sauf le 13/12/2026, déjà donné), budget 28 €/semaine, 3 semaines de juin sans paie. Sans bonus ≈ 5 950 € ; avec le comité (400 €) ≈ 6 350 €.
-- L'appli affiche l'écart au plan (total Livret A + CCP) et ce qui manque pour 6 000 € (en h d'indiv à 18 €).
+- **Plan sûr** (`const PLAN` dans index.html) : paie du club **fixe 300 €/mois** versée le 2 du mois suivant, parents 50 € chaque dimanche (vacances comprises, sauf le 13/12/2026 déjà donné), budget 28 €/semaine. **Aucun bonus** (indivs, comité, cadeaux) dans le plan. Sans bonus ≈ 4 080 € au 3 juillet.
+- L'appli affiche l'écart au plan (total Livret A + CCP) et ce qui manque en bonus pour 5 000 € sur le Livret A.
 
 Exemple SQL :
 

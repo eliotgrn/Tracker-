@@ -345,7 +345,7 @@ pre.sum{white-space:pre-wrap;background:var(--surface);border:1px solid var(--li
 #app-fin .foot{font-size:.8rem;color:var(--muted)}
 @media (prefers-reduced-motion:no-preference){#app-fin button{transition:transform .08s}
 #app-fin button:active{transform:scale(.97)}}
-/* ===== Plan 6 000 € (styles limités à #app-plan) ===== */
+/* ===== Plan 5 000 € (styles limités à #app-plan) ===== */
 #app-plan{
   --bg:#f6f8f7; --surface:#ffffff; --fg:#17211d; --muted:#5d6b65; --line:#dfe6e2;
   --accent:#1f6b52; --accent-soft:#e3f1ea; --warn:#9a6a10; --warn-soft:#fbf1dc;
@@ -410,7 +410,7 @@ pre.sum{white-space:pre-wrap;background:var(--surface);border:1px solid var(--li
   <div><div class="e">Bonjour Eliot</div><h1>Finance</h1><p class="lead">Que veux-tu ouvrir ?</p></div>
   <a class="door p3" href="#finance">
     <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/></svg></span>
-    <span><h2>Gestion financière</h2><p>Mon compteur, Livret A et CCP · objectif 6 000 € au 1er juillet</p></span><span class="go">›</span></a>
+    <span><h2>Gestion financière</h2><p>Mon compteur, Livret A et CCP · objectif 5 000 € sur le Livret A au 3 juillet</p></span><span class="go">›</span></a>
   <section class="synccard" id="compte">
     <div class="sch"><span>Mon compte</span><span class="sb" id="csb" data-mode=""></span></div>
     <div id="cOff">
@@ -437,7 +437,7 @@ pre.sum{white-space:pre-wrap;background:var(--surface);border:1px solid var(--li
 
 
 <div id="app-fin" hidden>
-<nav class="homebar"><a href="#">‹ Accueil</a><a class="more" href="#plan">Mon plan 6 000 € ›</a></nav>
+<nav class="homebar"><a href="#">‹ Accueil</a><a class="more" href="#plan">Mon plan 5 000 € ›</a></nav>
 <main class="wrap">
   <header>
     <h1>Mon compteur</h1>
@@ -518,16 +518,16 @@ pre.sum{white-space:pre-wrap;background:var(--surface);border:1px solid var(--li
 <main class="wrap">
   <header>
     <p class="eyebrow">Plan d'épargne · recalé sur le réel le 5/12/2026</p>
-    <h1>6 000 € au 1er juillet 2027</h1>
-    <p class="sub">Livret A + CCP · 12 h par semaine au club (15 €/h) · 28 € de dépenses par semaine</p>
+    <h1>5 000 € sur le Livret A au 3 juillet 2027</h1>
+    <p class="sub">Paie du club 300 € par mois, quoi qu'il arrive · 28 € de dépenses par semaine</p>
   </header>
 
-  <div class="rule">Tout ce qui rentre va sur le CCP.<br>Le Livret A monte par paliers de 1 000 €.</div>
+  <div class="rule">Le plan ne compte que le sûr : club et parents.<br>Indivs et comité, c'est du bonus.</div>
 
   <section>
     <h2>Mes règles</h2>
     <ol>
-      <li><b>Paie du club, parents, indivs et bonus → sur le CCP.</b></li>
+      <li><b>Tout ce qui rentre va sur le CCP</b> : paie du club (300 € vers le 2 du mois), 50 € des parents chaque dimanche, indivs, bonus.</li>
       <li><b>Dès que le CCP dépasse 1 100 €, je vire 1 000 € sur le Livret A</b> et je le note avec « Virement CCP → Livret A ».</li>
       <li><b>Mon CCP ne descend jamais sous 100 €.</b></li>
       <li><b>Budget : ≈ 28 € par semaine</b>, plus Claude (C) et Alma (A), qui se déduisent tout seuls.</li>
@@ -544,13 +544,15 @@ pre.sum{white-space:pre-wrap;background:var(--surface);border:1px solid var(--li
   </section>
 
   <section>
-    <h2>Au 1er juillet</h2>
+    <h2>Au 3 juillet</h2>
     <div class="scroll"><table>
-      <tr><td>Sans bonus</td><td class="n">≈ 5 950 €</td></tr>
-      <tr class="goal"><td>+ comité (400 €)</td><td class="n">≈ 6 350 € ✓</td></tr>
-      <tr><td>+ tous les bonus (indivs, intérêts, anniversaire)</td><td class="n">≈ 7 000 €</td></tr>
+      <tr><th></th><th class="n">Livret A</th></tr>
+      <tr><td>Plan sûr avec les paliers (CCP ≈ 1 080 € à côté)</td><td class="n">3 000 €</td></tr>
+      <tr><td>Le 3/07, je vire tout le CCP au-dessus de 100 €</td><td class="n">≈ 3 980 €</td></tr>
+      <tr><td>+ comité (400 €)</td><td class="n">≈ 4 380 €</td></tr>
+      <tr class="goal"><td>+ ≈ 35 h d'indiv (18 €/h)</td><td class="n">5 000 € ✓</td></tr>
     </table></div>
-    <div class="note" style="margin-top:12px"><b>Sans bonus, il ne manque qu'environ 50 € pour 6 000 €.</b> Le comité (400 €) ou 3 h d'indiv suffisent ; le reste, c'est de la marge. Les parents donnent 50 € chaque dimanche, vacances comprises (sauf le 13/12, déjà donné). Les 3 semaines de juin ne sont pas payées par le club.</div>
+    <div class="note" style="margin-top:12px"><b>Sans bonus, il manque ≈ 1 020 € pour 5 000 € sur le Livret A.</b> Ce sont les bonus (comité, indivs, cadeaux) qui font la différence. Le compteur te dit en direct combien il manque.</div>
     <p class="small"><a href="#finance" style="color:var(--accent);font-weight:600">Mon compteur →</a> le tableau semaine par semaine, recalculé en direct avec mes vraies saisies.</p>
   </section>
 </main>
@@ -559,7 +561,7 @@ pre.sum{white-space:pre-wrap;background:var(--surface);border:1px solid var(--li
 <script>
 (function(){
 
-const PLAN = {"base":{"frm":"2026-12-07","ccp":612.1,"la":1000.0},"weeks":[{"w":"2026-12-07","sun":"2026-12-13","par":0,"pay":0.0,"sorties":28,"extra":[],"budget":28},{"w":"2026-12-14","sun":"2026-12-20","par":50,"pay":0,"sorties":28,"extra":[],"budget":28},{"w":"2026-12-21","sun":"2026-12-27","par":50,"pay":0,"sorties":28,"extra":[],"budget":28},{"w":"2026-12-28","sun":"2027-01-03","par":50,"pay":540,"sorties":82.6,"extra":["A","C"],"budget":28},{"w":"2027-01-04","sun":"2027-01-10","par":50,"pay":0,"sorties":28,"extra":[],"budget":28},{"w":"2027-01-11","sun":"2027-01-17","par":50,"pay":0,"sorties":28,"extra":[],"budget":28},{"w":"2027-01-18","sun":"2027-01-24","par":50,"pay":0,"sorties":28,"extra":[],"budget":28},{"w":"2027-01-25","sun":"2027-01-31","par":50,"pay":720,"sorties":61,"extra":["A"],"budget":28},{"w":"2027-02-01","sun":"2027-02-07","par":50,"pay":0,"sorties":49.6,"extra":["C"],"budget":28},{"w":"2027-02-08","sun":"2027-02-14","par":50,"pay":0,"sorties":28,"extra":[],"budget":28},{"w":"2027-02-15","sun":"2027-02-21","par":50,"pay":0,"sorties":28,"extra":[],"budget":28},{"w":"2027-02-22","sun":"2027-02-28","par":50,"pay":360,"sorties":28,"extra":[],"budget":28},{"w":"2027-03-01","sun":"2027-03-07","par":50,"pay":0,"sorties":49.6,"extra":["C"],"budget":28},{"w":"2027-03-08","sun":"2027-03-14","par":50,"pay":0,"sorties":28,"extra":[],"budget":28},{"w":"2027-03-15","sun":"2027-03-21","par":50,"pay":0,"sorties":28,"extra":[],"budget":28},{"w":"2027-03-22","sun":"2027-03-28","par":50,"pay":0,"sorties":28,"extra":[],"budget":28},{"w":"2027-03-29","sun":"2027-04-04","par":50,"pay":900,"sorties":49.6,"extra":["C"],"budget":28},{"w":"2027-04-05","sun":"2027-04-11","par":50,"pay":0,"sorties":28,"extra":[],"budget":28},{"w":"2027-04-12","sun":"2027-04-18","par":50,"pay":0,"sorties":28,"extra":[],"budget":28},{"w":"2027-04-19","sun":"2027-04-25","par":50,"pay":0,"sorties":28,"extra":[],"budget":28},{"w":"2027-04-26","sun":"2027-05-02","par":50,"pay":360,"sorties":49.6,"extra":["C"],"budget":28},{"w":"2027-05-03","sun":"2027-05-09","par":50,"pay":0,"sorties":28,"extra":[],"budget":28},{"w":"2027-05-10","sun":"2027-05-16","par":50,"pay":0,"sorties":28,"extra":[],"budget":28},{"w":"2027-05-17","sun":"2027-05-23","par":50,"pay":0,"sorties":28,"extra":[],"budget":28},{"w":"2027-05-24","sun":"2027-05-30","par":50,"pay":0,"sorties":28,"extra":[],"budget":28},{"w":"2027-05-31","sun":"2027-06-06","par":50,"pay":900,"sorties":49.6,"extra":["C"],"budget":28},{"w":"2027-06-07","sun":"2027-06-13","par":50,"pay":0,"sorties":28,"extra":[],"budget":28},{"w":"2027-06-14","sun":"2027-06-20","par":50,"pay":0,"sorties":28,"extra":[],"budget":28},{"w":"2027-06-21","sun":"2027-06-27","par":50,"pay":0,"sorties":28,"extra":[],"budget":28},{"w":"2027-06-28","sun":"2027-07-01","par":0,"pay":180,"sorties":12,"extra":[],"budget":12}]};
+const PLAN = {"base":{"frm":"2026-12-07","ccp":612.1,"la":1000.0},"weeks":[{"w":"2026-12-07","sun":"2026-12-13","par":0,"pay":0.0,"sorties":28,"extra":[],"budget":28},{"w":"2026-12-14","sun":"2026-12-20","par":50,"pay":0,"sorties":28,"extra":[],"budget":28},{"w":"2026-12-21","sun":"2026-12-27","par":50,"pay":0,"sorties":28,"extra":[],"budget":28},{"w":"2026-12-28","sun":"2027-01-03","par":50,"pay":300,"sorties":82.6,"extra":["A","C"],"budget":28},{"w":"2027-01-04","sun":"2027-01-10","par":50,"pay":0,"sorties":28,"extra":[],"budget":28},{"w":"2027-01-11","sun":"2027-01-17","par":50,"pay":0,"sorties":28,"extra":[],"budget":28},{"w":"2027-01-18","sun":"2027-01-24","par":50,"pay":0,"sorties":28,"extra":[],"budget":28},{"w":"2027-01-25","sun":"2027-01-31","par":50,"pay":0,"sorties":61,"extra":["A"],"budget":28},{"w":"2027-02-01","sun":"2027-02-07","par":50,"pay":300,"sorties":49.6,"extra":["C"],"budget":28},{"w":"2027-02-08","sun":"2027-02-14","par":50,"pay":0,"sorties":28,"extra":[],"budget":28},{"w":"2027-02-15","sun":"2027-02-21","par":50,"pay":0,"sorties":28,"extra":[],"budget":28},{"w":"2027-02-22","sun":"2027-02-28","par":50,"pay":0,"sorties":28,"extra":[],"budget":28},{"w":"2027-03-01","sun":"2027-03-07","par":50,"pay":300,"sorties":49.6,"extra":["C"],"budget":28},{"w":"2027-03-08","sun":"2027-03-14","par":50,"pay":0,"sorties":28,"extra":[],"budget":28},{"w":"2027-03-15","sun":"2027-03-21","par":50,"pay":0,"sorties":28,"extra":[],"budget":28},{"w":"2027-03-22","sun":"2027-03-28","par":50,"pay":0,"sorties":28,"extra":[],"budget":28},{"w":"2027-03-29","sun":"2027-04-04","par":50,"pay":300,"sorties":49.6,"extra":["C"],"budget":28},{"w":"2027-04-05","sun":"2027-04-11","par":50,"pay":0,"sorties":28,"extra":[],"budget":28},{"w":"2027-04-12","sun":"2027-04-18","par":50,"pay":0,"sorties":28,"extra":[],"budget":28},{"w":"2027-04-19","sun":"2027-04-25","par":50,"pay":0,"sorties":28,"extra":[],"budget":28},{"w":"2027-04-26","sun":"2027-05-02","par":50,"pay":300,"sorties":49.6,"extra":["C"],"budget":28},{"w":"2027-05-03","sun":"2027-05-09","par":50,"pay":0,"sorties":28,"extra":[],"budget":28},{"w":"2027-05-10","sun":"2027-05-16","par":50,"pay":0,"sorties":28,"extra":[],"budget":28},{"w":"2027-05-17","sun":"2027-05-23","par":50,"pay":0,"sorties":28,"extra":[],"budget":28},{"w":"2027-05-24","sun":"2027-05-30","par":50,"pay":0,"sorties":28,"extra":[],"budget":28},{"w":"2027-05-31","sun":"2027-06-06","par":50,"pay":300,"sorties":49.6,"extra":["C"],"budget":28},{"w":"2027-06-07","sun":"2027-06-13","par":50,"pay":0,"sorties":28,"extra":[],"budget":28},{"w":"2027-06-14","sun":"2027-06-20","par":50,"pay":0,"sorties":28,"extra":[],"budget":28},{"w":"2027-06-21","sun":"2027-06-27","par":50,"pay":0,"sorties":28,"extra":[],"budget":28},{"w":"2027-06-28","sun":"2027-07-03","par":0,"pay":300,"sorties":24,"extra":[],"budget":24}]};
 const W = PLAN.weeks;
 const fmt = n => (Math.round(n)).toLocaleString('fr-FR') + ' €';
 const fmt2 = n => n.toLocaleString('fr-FR',{minimumFractionDigits:(Math.round(n*100)%100)?2:0,maximumFractionDigits:2}) + ' €';
@@ -572,7 +574,7 @@ function weekOf(day){ if(day<W[0].w) return 0; for(let i=0;i<W.length;i++) if(da
 const $ = id => document.getElementById(id);
 
 let start=null, entries=[], prevues=[], db=null;
-const GOAL=6000, INDIV_H=18, PALIER=1000, SEUIL=1100;
+const GOAL=5000, INDIV_H=18, PALIER=1000, SEUIL=1100;
 const LAST=W[W.length-1].sun;
 
 function render(){
@@ -624,9 +626,11 @@ function render(){
     else { const tot=c+l+x.par+x.pay-x.budget-prevW[i]; l=Math.max(l,PALIER*Math.floor((tot-100)/PALIER)); c=tot-l; cc=c; ll=l; inn=x.par+x.pay; out=x.budget+prevW[i]; }
     rows.push([label(x),ll,cc,inn,out,tags[i].length?'('+tags[i].join(', ')+')':'',cls]);
   }
-  const last=rows[n-1]; const tot=last[1]+last[2]; const manque=Math.max(0,GOAL-tot);
-  $('juillet').textContent = 'Au 1er juillet : ≈ '+fmt(tot)+' (Livret A + CCP'+(bonus>0?', dont '+fmt(bonus)+' de bonus déjà gagnés':'')+'). '
-    + (manque>0 ? 'Objectif '+fmt(GOAL)+' : il manque '+fmt(manque)+' (le comité de 400 € ou ≈ '+Math.ceil(manque/INDIV_H)+' h d\'indiv).' : 'Objectif '+fmt(GOAL)+' atteint ✓');
+  const last=rows[n-1]; const tot=last[1]+last[2];
+  // objectif sur le Livret A seul : au 3 juillet, tout le CCP au-dessus de 100 € peut passer sur le Livret A
+  const laMax=tot-100; const manque=Math.max(0,GOAL-laMax);
+  $('juillet').textContent = 'Au 3 juillet : Livret A '+fmt(last[1])+' + CCP '+fmt(last[2])+(bonus>0?' (dont '+fmt(bonus)+' de bonus déjà gagnés)':'')+'. '
+    + (manque>0 ? 'Pour '+fmt(GOAL)+' sur le Livret A (en y virant tout le CCP au-dessus de 100 €), il manque '+fmt(manque)+' de bonus : comité 400 €, indivs à '+INDIV_H+' €/h.' : 'Objectif '+fmt(GOAL)+' sur le Livret A atteignable ✓ (vire tout le CCP au-dessus de 100 € le 3 juillet).');
   const t=$('tab'); t.replaceChildren();
   const hr=t.insertRow(); ['Semaine','Livret A','CCP','Rentrées','Sorties',''].forEach(h=>{const th=document.createElement('th');th.textContent=h;hr.appendChild(th);});
   for(const r of rows){ const tr=t.insertRow(); if(r[6]) tr.className=r[6];
