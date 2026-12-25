@@ -621,8 +621,8 @@ function render(){
   const manque=Math.max(0,GOAL-tot), manque2=Math.max(0,GOAL2-tot);
   const hInd=m=>Math.ceil(Math.max(0,m-400)/INDIV_H);
   $('juillet').textContent = 'Au 3 juillet : ≈ '+fmt(tot)+(bonus>0?' (dont '+fmt(bonus)+' de bonus déjà reçus)':' sans bonus')+'. '
-    + (manque>0 ? 'Pour '+fmt(GOAL)+', il manque '+fmt(manque)+' : comité 400 €'+(manque>400?' + ≈ '+hInd(manque)+' h d\'indiv':'')+'. ' : 'Objectif '+fmt(GOAL)+' atteint ✓ ')
-    + (manque2>0 ? 'Pour '+fmt(GOAL2)+' : ≈ '+hInd(manque2)+' h d\'indiv avec le comité.' : 'Et même '+fmt(GOAL2)+' ✓');
+    + (manque>0 ? 'Pour '+fmt(GOAL)+', il manque '+fmt(manque)+' : '+(manque>400?'comité 400 € + ≈ '+hInd(manque)+' h d\'indiv':'le comité suffit')+'. ' : 'Objectif '+fmt(GOAL)+' atteint ✓ ')
+    + (manque2>0 ? 'Pour '+fmt(GOAL2)+' : '+(manque2>400?'comité + ≈ '+hInd(manque2)+' h d\'indiv.':'le comité suffit.') : 'Et même '+fmt(GOAL2)+' ✓');
   const t=$('tab'); t.replaceChildren();
   const hr=t.insertRow(); ['Semaine','Avoir total','Rentrées','Sorties',''].forEach(h=>{const th=document.createElement('th');th.textContent=h;hr.appendChild(th);});
   for(const r of rows){ const tr=t.insertRow(); if(r[6]) tr.className=r[6];
