@@ -544,8 +544,9 @@ pre.sum{white-space:pre-wrap;background:var(--surface);border:1px solid var(--li
       <tr><td>Plan sûr : 1 613 € + 7 paies du club + prime de fin d'année (400 €, avec la paie du 2/01) + 40 € des parents par semaine, moins Claude et Alma</td><td class="n">≈ 4 990 €</td></tr>
       <tr class="goal"><td>+ argent de Noël (150 €, reçu le 25/12)</td><td class="n">≈ 5 140 € ✓</td></tr>
       <tr class="goal"><td>+ comité (400 €)</td><td class="n">≈ 5 540 € ✓</td></tr>
+      <tr><td>+ suivi de prépa physique (au moins 50 € par mois, ≈ 300 € de janvier à juin)</td><td class="n">≈ 5 840 €</td></tr>
     </table></div>
-    <div class="note" style="margin-top:12px"><b>À 10 € par semaine, 5 100 € sont atteints sans aucun bonus.</b> Il manque ≈ 60 € pour 5 200 € : le comité ou ≈ 4 h d'indiv suffisent.</div>
+    <div class="note" style="margin-top:12px"><b>À 10 € par semaine, 5 100 € sont atteints sans aucun bonus.</b> Il manque ≈ 60 € pour 5 200 € : le comité ou ≈ 4 h d'indiv suffisent. Bonus possibles, non comptés dans le plan : comité (400 €), suivi de prépa physique (au moins 50 € par mois), indivs.</div>
     <p class="small"><a href="#finance" style="color:var(--accent);font-weight:600">Mon compteur →</a> le tableau semaine par semaine, recalculé en direct avec mes vraies saisies.</p>
   </section>
 </main>
@@ -622,7 +623,8 @@ function render(){
   const hInd=m=>Math.ceil(Math.max(0,m-400)/INDIV_H);
   $('juillet').textContent = 'Au 3 juillet : ≈ '+fmt(tot)+(bonus>0?' (dont '+fmt(bonus)+' de bonus déjà reçus)':' sans bonus')+'. '
     + (manque>0 ? 'Pour '+fmt(GOAL)+', il manque '+fmt(manque)+' : '+(manque>400?'comité 400 € + ≈ '+hInd(manque)+' h d\'indiv':'le comité suffit')+'. ' : 'Objectif '+fmt(GOAL)+' atteint ✓ ')
-    + (manque2>0 ? 'Pour '+fmt(GOAL2)+' : '+(manque2>400?'comité + ≈ '+hInd(manque2)+' h d\'indiv.':'le comité suffit.') : 'Et même '+fmt(GOAL2)+' ✓');
+    + (manque2>0 ? 'Pour '+fmt(GOAL2)+' : '+(manque2>400?'comité + ≈ '+hInd(manque2)+' h d\'indiv.':'le comité suffit.') : 'Et même '+fmt(GOAL2)+' ✓')
+    + ' Bonus possibles, non comptés : comité 400 €, prépa physique ≥ 50 €/mois, indivs.';
   const t=$('tab'); t.replaceChildren();
   const hr=t.insertRow(); ['Semaine','Avoir total','Rentrées','Sorties',''].forEach(h=>{const th=document.createElement('th');th.textContent=h;hr.appendChild(th);});
   for(const r of rows){ const tr=t.insertRow(); if(r[6]) tr.className=r[6];
